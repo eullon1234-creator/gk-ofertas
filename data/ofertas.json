@@ -1,10 +1,32 @@
 {
-  "atualizadoEm": "2026-12-06T20:41:40-03:00",
+  "atualizadoEm": "2026-12-06T20:47:38-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "celular-samsung-galaxy-a08-128gb-verde",
+      "id": "parafusadeira-eletrica-precisao-46-em-1",
       "destaque": true,
+      "selo": "🔥 46 em 1 • Frete grátis",
+      "loja": "Shopee",
+      "categoria": "Utilidades",
+      "titulo": "Parafusadeira elétrica de precisão recarregável 46 em 1",
+      "chamada": "46 pontas num kit só, pra consertar celular, notebook e tudo mais!",
+      "anuncio": "Se você vive apertando parafuso de celular, notebook, óculos ou brinquedo, essa parafusadeira de precisão resolve tudo num kit só. São 46 pontas, recarregável e com avaliação 4.9 de 5 estrelas. Aproveita antes que acabe.",
+      "beneficios": [
+        "46 pontas de precisão para eletrônicos e reparos",
+        "Recarregável, sem ficar trocando pilha",
+        "Avaliação 4.9 e frete grátis com cupom"
+      ],
+      "precoAntigo": null,
+      "precoAtual": 70.59,
+      "parcelamento": "",
+      "cupom": "",
+      "imagem": "https://down-br.img.susercontent.com/file/cn-11134207-7ras8-m9pbeiibnu6q53",
+      "link": "https://s.shopee.com.br/9V3c2ihynE?share_channel_code=1",
+      "criadoEm": "2026-12-06T20:47:38-03:00"
+    },
+    {
+      "id": "celular-samsung-galaxy-a08-128gb-verde",
+      "destaque": false,
       "selo": "🔥 42% OFF no Pix",
       "loja": "Mercado Livre",
       "categoria": "Celulares & Tech",
