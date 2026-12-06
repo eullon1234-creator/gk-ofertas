@@ -1,5 +1,28 @@
 {
-  "atualizadoEm": "2026-12-06T20:26:43-03:00",
+  "atualizadoEm": "2026-12-06T20:30:53-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
-  "ofertas": []
+  "ofertas": [
+    {
+      "id": "mala-de-bordo-rigida-sweet-studio-bege-55cm",
+      "destaque": true,
+      "selo": "🔥 49% OFF no Pix",
+      "loja": "Mercado Livre",
+      "categoria": "Utilidades",
+      "titulo": "Mala de Bordo Rígida Sweet Studio Bege para Viagem, 55 cm, com Rodas Duplas e Cadeado Bege 2080",
+      "chamada": "Mala de bordo rígida por metade do preço, pronta pra próxima viagem!",
+      "anuncio": "Se você viaja de avião e não quer pagar despacho nem correr risco de mala rasgada, essa é a hora. Ela é rígida, tem rodas duplas, cadeado e tamanho de bordo, com frete grátis e mais de 1000 vendidas. Aproveita antes que o preço volte.",
+      "beneficios": [
+        "Rígida e resistente, protege seus pertences na viagem",
+        "Rodas duplas e cadeado para viajar com segurança",
+        "55 cm, tamanho ideal de mala de bordo, com frete grátis"
+      ],
+      "precoAntigo": 347.0,
+      "precoAtual": 174.8,
+      "parcelamento": "no Pix",
+      "cupom": "",
+      "imagem": "",
+      "link": "https://meli.la/1nV5kri",
+      "criadoEm": "2026-12-06T20:30:53-03:00"
+    }
+  ]
 }
