@@ -1,5 +1,8 @@
 const DATA_URL = './data/ofertas.json';
 
+// Cada anúncio vale por 24h a partir de criadoEm, depois some do site.
+const OFFER_TTL_MS = 24 * 60 * 60 * 1000;
+
 const STORE_SLUG_MAP = new Map([
   ['mercado livre', 'mercado-livre'],
   ['mercadolivre', 'mercado-livre'],
@@ -135,8 +138,59 @@ function normalizeOffer(raw, index) {
     imagem: getSafeUrl(raw.imagem),
     link: getSafeUrl(raw.link),
     criadoEm: typeof raw.criadoEm === 'string' ? raw.criadoEm : '',
+    expiraEm: (() => {
+      const date = new Date(raw.criadoEm);
+      return Number.isNaN(date.getTime()) ? '' : new Date(date.getTime() + OFFER_TTL_MS).toISOString();
+    })(),
     orderIndex: index,
   };
+}
+
+function getOfferExpiryMs(offer) {
+  if (!offer.expiraEm) return null;
+  const ms = new Date(offer.expiraEm).getTime();
+  return Number.isNaN(ms) ? null : ms;
+}
+
+function isOfferExpired(offer) {
+  const expiry = getOfferExpiryMs(offer);
+  return expiry !== null && Date.now() >= expiry;
+}
+
+function formatCountdown(offer) {
+  const expiry = getOfferExpiryMs(offer);
+  if (expiry === null) return '';
+  const remaining = expiry - Date.now();
+  if (remaining <= 0) return 'Oferta encerrada';
+  const totalMinutes = Math.floor(remaining / 60000);
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (hours > 0) return `⏰ Termina em ${hours}h ${String(minutes).padStart(2, '0')}m`;
+  if (minutes > 0) return `⏰ Termina em ${minutes}m`;
+  return '⏰ Termina em menos de 1 min';
+}
+
+function updateCountdowns() {
+  let anyExpired = false;
+  document.querySelectorAll('[data-expiry]').forEach((el) => {
+    const expiry = Number(el.dataset.expiry);
+    if (!expiry) return;
+    const remaining = expiry - Date.now();
+    if (remaining <= 0) {
+      anyExpired = true;
+      return;
+    }
+    const totalMinutes = Math.floor(remaining / 60000);
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    el.textContent =
+      hours > 0
+        ? `⏰ Termina em ${hours}h ${String(minutes).padStart(2, '0')}m`
+        : minutes > 0
+          ? `⏰ Termina em ${minutes}m`
+          : '⏰ Termina em menos de 1 min';
+  });
+  if (anyExpired) renderOffers();
 }
 
 function formatRelativeDate(isoString) {
@@ -290,6 +344,11 @@ function buildOfferCard(offer, index) {
   }
   if (offer.descontoPercentual > 0) {
     badgesRow.append(createBadge(`-${offer.descontoPercentual}% OFF`, 'badge--discount'));
+  }
+  if (getOfferExpiryMs(offer) !== null) {
+    const timerBadge = createBadge(formatCountdown(offer), 'badge--discount');
+    timerBadge.dataset.expiry = String(getOfferExpiryMs(offer));
+    badgesRow.append(timerBadge);
   }
 
   const title = document.createElement('h3');
@@ -457,6 +516,7 @@ function getFilteredOffers() {
   const query = state.query.trim().toLowerCase();
 
   const filtered = state.allOffers.filter((offer) => {
+    if (isOfferExpired(offer)) return false;
     const matchCategory = state.category === 'Todas' || offer.categoria === state.category;
     const matchStore = state.store === 'Todas' || offer.loja === state.store;
     if (!matchCategory || !matchStore) return false;
@@ -630,6 +690,7 @@ async function init() {
 
     populateStoreSelect(state.allOffers);
     renderOffers();
+    setInterval(updateCountdowns, 30000);
   } catch (error) {
     console.error('Erro ao carregar ofertas:', error);
     els.offersGrid.setAttribute('aria-busy', 'false');
