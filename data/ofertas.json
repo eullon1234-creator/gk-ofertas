@@ -1,0 +1,138 @@
+{
+  "atualizadoEm": "2026-12-06T20:10:00-03:00",
+  "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
+  "ofertas": [
+    {
+      "id": "fone-bluetooth-anc-pro",
+      "destaque": true,
+      "selo": "🔥 Menor Preço do Ano",
+      "loja": "Mercado Livre",
+      "categoria": "Áudio & Games",
+      "titulo": "Fone Bluetooth In-Ear Pro com Cancelamento de Ruído Ativo",
+      "chamada": "Som limpo com graves encorpados por preço de fone de entrada!",
+      "anuncio": "Se você quer treinar, trabalhar focado ou pegar ônibus sem sofrer com barulho em volta, essa queda de preço é rara. Ele entrega até 28h de bateria no estojo, conexão instantânea e envio Full rápido.",
+      "beneficios": [
+        "Cancelamento ativo de ruído para chamadas e música limpa",
+        "Até 28 horas de autonomia somando o estojo USB-C",
+        "Resistente a suor e respingos (IPX5)"
+      ],
+      "precoAntigo": 219.90,
+      "precoAtual": 89.90,
+      "parcelamento": "ou 3x de R$ 29,96 sem juros",
+      "cupom": "GK10OFF",
+      "imagem": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80",
+      "link": "https://mercadolivre.com.br/",
+      "criadoEm": "2026-12-06T20:05:00-03:00"
+    },
+    {
+      "id": "air-fryer-digital-5l-inox",
+      "destaque": false,
+      "selo": "⚡ Oferta Relâmpago",
+      "loja": "Amazon",
+      "categoria": "Casa & Cozinha",
+      "titulo": "Fritadeira Elétrica Air Fryer Digital 5L Painel Touch Inox",
+      "chamada": "Tamanho família com cesto antiaderente por quase metade do valor!",
+      "anuncio": "Chega de perder tempo no fogão ou gastar óleo à toa: com 5 litros reais você prepara batata, frango e carne para a família toda de uma vez. Painel digital com 8 receitas prontas e limpeza super fácil.",
+      "beneficios": [
+        "Cesto quadrado de 5 litros com revestimento que não gruda",
+        "Painel touch com timer sonoro e controle até 200°C",
+        "1700W de potência para assar muito mais rápido"
+      ],
+      "precoAntigo": 549.00,
+      "precoAtual": 289.90,
+      "parcelamento": "em até 10x sem juros",
+      "cupom": "CASA15",
+      "imagem": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80",
+      "link": "https://www.amazon.com.br/",
+      "criadoEm": "2026-12-06T19:40:00-03:00"
+    },
+    {
+      "id": "smartwatch-amoled-esportivo",
+      "destaque": false,
+      "selo": "🏆 Campeão de Vendas",
+      "loja": "Shopee",
+      "categoria": "Celulares & Tech",
+      "titulo": "Smartwatch Tela AMOLED 1.96\" Faz e Recebe Ligações + NFC",
+      "chamada": "Tela nítida até no sol forte e bateria que dura a semana inteira!",
+      "anuncio": "Ideal para quem quer controlar notificações do WhatsApp, passos, treinos e sono direto no pulso sem pagar caro em relógio de grife. Acompanha pulseira extra confortável e carregamento magnético.",
+      "beneficios": [
+        "Display AMOLED super brilhante de alta definição",
+        "Atende chamadas via Bluetooth direto no relógio",
+        "Mais de 100 modos esportivos e monitoramento cardíaco"
+      ],
+      "precoAntigo": 249.90,
+      "precoAtual": 118.50,
+      "parcelamento": "ou 6x de R$ 19,75",
+      "cupom": "SHOPEEGK",
+      "imagem": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80",
+      "link": "https://shopee.com.br/",
+      "criadoEm": "2026-12-06T18:55:00-03:00"
+    },
+    {
+      "id": "kit-skincare-vitamina-c",
+      "destaque": false,
+      "selo": "💎 Achadinho Imperdível",
+      "loja": "Magalu",
+      "categoria": "Moda & Beleza",
+      "titulo": "Kit Rotina Facial Sérum Vitamina C + Protetor Solar Toque Seco",
+      "chamada": "Pele iluminada e protegida com os dois passos essenciais no mesmo combo!",
+      "anuncio": "Comprando os dois juntos nesse combo você paga menos que o valor de um único produto em farmácia. Fórmula leve que não deixa o rosto oleoso nem esbranquiçado no dia a dia.",
+      "beneficios": [
+        "Vitamina C estabilizada para viço e uniformização",
+        "Protetor FPS 60 com toque seco invisível",
+        "Indicado para todos os tipos de pele"
+      ],
+      "precoAntigo": 159.90,
+      "precoAtual": 84.90,
+      "parcelamento": "no Pix ou 2x sem juros",
+      "cupom": "",
+      "imagem": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+      "link": "https://www.magazineluiza.com.br/",
+      "criadoEm": "2026-12-06T18:10:00-03:00"
+    },
+    {
+      "id": "carregador-turbo-gan-65w",
+      "destaque": false,
+      "selo": "⚡ Carrega Notebook e Celular",
+      "loja": "AliExpress",
+      "categoria": "Celulares & Tech",
+      "titulo": "Carregador Turbo GaN 65W com 3 Portas (2 USB-C + 1 USB-A)",
+      "chamada": "Um único carregador compacto para celular, tablet e notebook ao mesmo tempo!",
+      "anuncio": "Esqueça levar três fontes diferentes na mochila ou esperar horas na tomada. A tecnologia GaN esquenta menos, cabe no bolso e entrega carga rápida real para iPhone, Samsung e notebooks USB-C.",
+      "beneficios": [
+        "65W reais com Power Delivery e Quick Charge",
+        "Proteção inteligente contra sobrecarga e aquecimento",
+        "Plugue padrão brasileiro + envio com impostos inclusos"
+      ],
+      "precoAntigo": 179.00,
+      "precoAtual": 72.90,
+      "parcelamento": "no Pix com frete grátis",
+      "cupom": "BRTURBO8",
+      "imagem": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80",
+      "link": "https://pt.aliexpress.com/",
+      "criadoEm": "2026-12-06T17:30:00-03:00"
+    },
+    {
+      "id": "garrafa-termica-inox-1l",
+      "destaque": false,
+      "selo": "🧊 Gela por 24h",
+      "loja": "Shopee",
+      "categoria": "Utilidades",
+      "titulo": "Garrafa Térmica Aço Inox Parede Dupla 1 Litro com Alça",
+      "chamada": "Água trincando o dia inteiro na academia, trabalho ou viagem!",
+      "anuncio": "Feita em aço inox 304 livre de BPA, não sua por fora e segura gelo por até 24 horas ou café quente por 12 horas. É daquelas compras baratas que você usa todos os dias.",
+      "beneficios": [
+        "Parede dupla com isolamento a vácuo (não molha a mochila)",
+        "Tampa rosqueável vedada à prova de vazamentos",
+        "Acabamento fosco resistente a riscos"
+      ],
+      "precoAntigo": 99.90,
+      "precoAtual": 44.90,
+      "parcelamento": "no Pix",
+      "cupom": null,
+      "imagem": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
+      "link": "https://shopee.com.br/",
+      "criadoEm": "2026-12-06T16:45:00-03:00"
+    }
+  ]
+}

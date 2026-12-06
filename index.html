@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GK OFERTAS — Achadinhos e Promoções Reais</title>
+  <meta name="description" content="Ofertas reais selecionadas todos os dias com cupons exclusivos e descontos de verdade para você economizar direto do celular.">
+  <meta name="theme-color" content="#090B10">
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GK OFERTAS — Achadinhos e Promoções Reais">
+  <meta property="og:description" content="Promoções filtradas, motivo real para aproveitar e cupom com cópia em 1 toque. Acesse agora!">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#offersSection">Ir para as ofertas</a>
+
+  <header class="top-bar">
+    <div class="top-bar__inner container">
+      <a href="#top" class="brand" aria-label="GK OFERTAS - Página inicial">
+        <span class="brand__mark" aria-hidden="true">⚡</span>
+        <span class="brand__text">
+          <span class="brand__name">GK <strong>OFERTAS</strong></span>
+          <span class="brand__live">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="liveCountLabel">Ao vivo</span>
+          </span>
+        </span>
+      </a>
+
+      <div class="search-box">
+        <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-box__input"
+          placeholder="Buscar produto, loja ou cupom..."
+          aria-label="Buscar produto, loja ou cupom"
+          autocomplete="off"
+        >
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="main-content container">
+    <section class="hero-strip" aria-label="Resumo das ofertas">
+      <div class="hero-strip__head">
+        <p class="hero-strip__eyebrow" id="topNotice">Ofertas verificadas hoje — aproveite antes que acabe</p>
+        <h1 class="hero-strip__title">Achadinhos que <span class="text-fire">valem cada centavo</span></h1>
+        <p class="hero-strip__subtitle">
+          Separamos promoções reais com preço baixo de verdade, explicamos o porquê de valer a pena e deixamos o cupom pronto para copiar em 1 toque.
+        </p>
+      </div>
+
+      <div class="hero-strip__meta">
+        <span class="meta-pill" id="updatedAtBadge">Atualizando catálogo...</span>
+        <span class="meta-pill meta-pill--accent" id="totalFoundBadge">0 ofertas</span>
+      </div>
+    </section>
+
+    <section class="filters-panel" aria-label="Filtros de ofertas">
+      <div
+        class="category-rail"
+        id="categoryRail"
+        role="region"
+        aria-label="Categorias de produtos"
+        tabindex="0"
+      >
+        <button type="button" class="filter-chip is-active" data-category="Todas" aria-pressed="true">🔥 Todas</button>
+        <button type="button" class="filter-chip" data-category="Celulares & Tech" aria-pressed="false">📱 Celulares &amp; Tech</button>
+        <button type="button" class="filter-chip" data-category="Casa & Cozinha" aria-pressed="false">🏠 Casa &amp; Cozinha</button>
+        <button type="button" class="filter-chip" data-category="Áudio & Games" aria-pressed="false">🎧 Áudio &amp; Games</button>
+        <button type="button" class="filter-chip" data-category="Moda & Beleza" aria-pressed="false">👕 Moda &amp; Beleza</button>
+        <button type="button" class="filter-chip" data-category="Utilidades" aria-pressed="false">⚡ Utilidades</button>
+      </div>
+
+      <div class="toolbar">
+        <label class="select-control">
+          <span class="select-control__label">Loja</span>
+          <select id="storeFilter" aria-label="Filtrar por loja">
+            <option value="Todas">Todas as lojas</option>
+          </select>
+        </label>
+
+        <label class="select-control">
+          <span class="select-control__label">Ordenar</span>
+          <select id="sortOrder" aria-label="Ordenar ofertas">
+            <option value="destaque">Destaques</option>
+            <option value="desconto">Maior Desconto</option>
+            <option value="menor-preco">Menor Preço</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section id="offersSection" class="offers-section" aria-label="Lista de promoções">
+      <div id="offersGrid" class="offers-grid" aria-live="polite" aria-busy="true">
+        <article class="offer-card offer-card--skeleton" aria-hidden="true">
+          <div class="skeleton-media"></div>
+          <div class="skeleton-line skeleton-line--short"></div>
+          <div class="skeleton-line skeleton-line--title"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line"></div>
+        </article>
+        <article class="offer-card offer-card--skeleton" aria-hidden="true">
+          <div class="skeleton-media"></div>
+          <div class="skeleton-line skeleton-line--short"></div>
+          <div class="skeleton-line skeleton-line--title"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line"></div>
+        </article>
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <p class="empty-state__emoji" aria-hidden="true">🔍</p>
+        <h2 class="empty-state__title">Nenhuma oferta encontrada com esse filtro</h2>
+        <p class="empty-state__desc">Tente limpar a busca ou escolher outra categoria para ver todas as promoções ativas.</p>
+        <button type="button" id="resetFiltersBtn" class="btn-reset">Ver todas as ofertas</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p class="site-footer__brand"><strong>GK OFERTAS</strong> — Curadoria diária de promoções</p>
+    <p class="site-footer__note">
+      Os preços, fretes e estoques são definidos pelas lojas parceiras e podem mudar sem aviso prévio. Confira o valor final no carrinho antes de concluir a compra.
+    </p>
+  </footer>
+
+  <dialog id="offerDialog" class="offer-dialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="offer-dialog__shell">
+      <header class="offer-dialog__header">
+        <span class="offer-dialog__store" id="dialogStore">Loja</span>
+        <button type="button" id="closeDialogBtn" class="icon-button offer-dialog__close" aria-label="Fechar detalhes da oferta">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="offer-dialog__body">
+        <img id="dialogImage" class="offer-dialog__img" src="" alt="" width="600" height="600">
+
+        <div class="offer-dialog__badges">
+          <span class="badge badge--fire" id="dialogBadge" hidden></span>
+          <span class="badge badge--discount" id="dialogDiscount" hidden></span>
+        </div>
+
+        <h2 id="dialogTitle" class="offer-dialog__title"></h2>
+
+        <div class="sales-pitch sales-pitch--dialog">
+          <p class="sales-pitch__hook" id="dialogHook"></p>
+          <p class="sales-pitch__copy" id="dialogCopy"></p>
+        </div>
+
+        <div id="dialogBenefitsWrap" class="offer-dialog__benefits" hidden>
+          <h3 class="offer-dialog__subhead">Por que vale a pena:</h3>
+          <ul id="dialogBenefits" class="benefits-list"></ul>
+        </div>
+
+        <div id="dialogCouponBox" class="coupon-box" hidden>
+          <div class="coupon-box__info">
+            <span class="coupon-box__label">Cupom de desconto</span>
+            <code class="coupon-box__code" id="dialogCouponCode"></code>
+          </div>
+          <button type="button" class="btn-coupon" id="dialogCopyBtn">Copiar Cupom</button>
+        </div>
+
+        <div class="price-block price-block--dialog">
+          <div class="price-block__top">
+            <s class="price-old" id="dialogOldPrice" hidden></s>
+            <span class="price-savings" id="dialogSavings" hidden></span>
+          </div>
+          <p class="price-current" id="dialogCurrentPrice"></p>
+          <p class="price-installment" id="dialogInstallment" hidden></p>
+        </div>
+      </div>
+
+      <footer class="offer-dialog__footer">
+        <a id="dialogBuyLink" class="btn-buy btn-buy--full" href="#" target="_blank" rel="noopener noreferrer sponsored">
+          Pegar Oferta na Loja →
+        </a>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>
