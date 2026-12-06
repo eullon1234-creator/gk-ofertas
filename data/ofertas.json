@@ -1,10 +1,54 @@
 {
-  "atualizadoEm": "2026-12-06T20:47:38-03:00",
+  "atualizadoEm": "2026-12-06T20:50:50-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "parafusadeira-eletrica-precisao-46-em-1",
+      "id": "tablet-12gb-ram-512gb-101-polegadas",
       "destaque": true,
+      "selo": "🔥 75% OFF no Pix",
+      "loja": "Shopee",
+      "categoria": "Celulares & Tech",
+      "titulo": "Tablet 12GB RAM +512GB HD 10,1 Polegadas Tela Grande PC pad Android Dual SIM Card Câmera 30MP e 13MP WIFI 5G 8000mAh",
+      "chamada": "Tablet gigante com 12GB de RAM e 512GB por menos de R$ 1.000 no Pix!",
+      "anuncio": "Se você quer uma tela grande pra estudar, assistir e trabalhar sem travar, esse tablet entrega 12GB de RAM, 512GB de memória e bateria de 8000mAh. É oferta relâmpago, com avaliação 4.8 e frete grátis com cupom. Aproveita antes que acabe.",
+      "beneficios": [
+        "Tela de 10,1 polegadas, grande e confortável",
+        "12GB de RAM e 512GB de memória",
+        "Bateria de 8000mAh e Wi-Fi 5G"
+      ],
+      "precoAntigo": 3999.0,
+      "precoAtual": 993.6,
+      "parcelamento": "ou R$ 1.080 com outros métodos",
+      "cupom": "",
+      "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m7-mpvp9btz22gx7a",
+      "link": "https://s.shopee.com.br/6VQ0TP6I12?share_channel_code=1",
+      "criadoEm": "2026-12-06T20:50:50-03:00"
+    },
+    {
+      "id": "mouse-gamer-wireless-fire-phoenix-paw3311-ms15",
+      "destaque": false,
+      "selo": "🔥 A partir de R$ 88,26 no Pix",
+      "loja": "Shopee",
+      "categoria": "Áudio & Games",
+      "titulo": "Mouse Gamer Wireless Fire Phoenix PAW3311/H’Maston MS15 RGB 24000 DPI Tri Mode Bluetooth 2.4G Com Fio Sensor Recarregável",
+      "chamada": "Mouse gamer sem fio com RGB e até 24.000 DPI a partir de R$ 88,26 no Pix!",
+      "anuncio": "Se você joga no PC e quer precisão sem fio, esse mouse entrega sensor de até 24.000 DPI no modelo Fire Phoenix, RGB e três modos de conexão. O modelo H’Maston sai por R$ 88,26 no Pix e o Fire Phoenix por R$ 131,96 no Pix. Avaliação 5.0 e frete grátis com cupom.",
+      "beneficios": [
+        "Até 24.000 DPI no modelo Fire Phoenix",
+        "Tri Mode: Bluetooth, 2.4G e com fio",
+        "RGB, recarregável e avaliação 5.0"
+      ],
+      "precoAntigo": 100.0,
+      "precoAtual": 88.26,
+      "parcelamento": "ou R$ 92,90 com outros métodos",
+      "cupom": "",
+      "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820lv-mrbk0k77upl224",
+      "link": "https://s.shopee.com.br/8AYESPADrZ?share_channel_code=1",
+      "criadoEm": "2026-12-06T20:50:50-03:00"
+    },
+    {
+      "id": "parafusadeira-eletrica-precisao-46-em-1",
+      "destaque": false,
       "selo": "🔥 46 em 1 • Frete grátis",
       "loja": "Shopee",
       "categoria": "Utilidades",
