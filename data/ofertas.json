@@ -1,10 +1,32 @@
 {
-  "atualizadoEm": "2026-12-06T20:33:17-03:00",
+  "atualizadoEm": "2026-12-06T20:39:15-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "mala-de-bordo-rigida-sweet-studio-bege-55cm",
+      "id": "smartphone-motorola-moto-g86-5g-256gb",
       "destaque": true,
+      "selo": "🔥 40% OFF no Pix",
+      "loja": "Mercado Livre",
+      "categoria": "Celulares & Tech",
+      "titulo": "Smartphone Motorola Moto G86 5G Tela 6.7 pOLED 256GB 8GB RAM Câmera 50MP 4K IP69 Desbloqueado",
+      "chamada": "Tela pOLED gigante, 5G e câmera 50MP 4K por R$ 1.200 a menos!",
+      "anuncio": "Se você quer trocar de celular e não abrir mão de tela grande, bateria pra o dia todo e câmera que grava em 4K, esse Moto G86 é o salto certo. Ele é 5G, resistente IP69 e vem com 256GB, sem travar no dia a dia. Aproveita antes que o preço volte.",
+      "beneficios": [
+        "Tela 6.7 pOLED de 120Hz, nítida até no sol",
+        "256GB de memória e 8GB de RAM com 5G",
+        "Câmera 50MP com gravação em 4K e resistência IP69"
+      ],
+      "precoAntigo": 2999.0,
+      "precoAtual": 1799.1,
+      "parcelamento": "ou R$ 1.999 em 10x de R$ 199,90 sem juros",
+      "cupom": "",
+      "imagem": "https://www.mymobiles.com/assets/images/products/moto-g86-deals-black.webp",
+      "link": "https://meli.la/1tbZwBY",
+      "criadoEm": "2026-12-06T20:39:15-03:00"
+    },
+    {
+      "id": "mala-de-bordo-rigida-sweet-studio-bege-55cm",
+      "destaque": false,
       "selo": "🔥 49% OFF no Pix",
       "loja": "Mercado Livre",
       "categoria": "Utilidades",
