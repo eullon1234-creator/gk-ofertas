@@ -1,10 +1,32 @@
 {
-  "atualizadoEm": "2026-12-06T20:39:52-03:00",
+  "atualizadoEm": "2026-12-06T20:41:40-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "smartwatch-aurafit-g12-gps-3atm-preto",
+      "id": "celular-samsung-galaxy-a08-128gb-verde",
       "destaque": true,
+      "selo": "🔥 42% OFF no Pix",
+      "loja": "Mercado Livre",
+      "categoria": "Celulares & Tech",
+      "titulo": "Celular Samsung Galaxy A08 128GB, 4GB RAM, 6.000mAh, 6,7\" - Verde",
+      "chamada": "Bateria de 6.000mAh e tela gigante por menos de R$ 810 no Pix!",
+      "anuncio": "Se você quer um celular que dura o dia todo sem carregar, com tela grande e 128GB pra foto e app, o Galaxy A08 é o custo-benefício do momento. É Samsung, loja oficial, com frete grátis e mais de 1000 vendidos. Aproveita antes que o preço volte.",
+      "beneficios": [
+        "Bateria de 6.000mAh para o dia todo sem carregar",
+        "Tela de 6,7 polegadas e 128GB de memória",
+        "Loja oficial Samsung, com frete grátis"
+      ],
+      "precoAntigo": 1399.0,
+      "precoAtual": 809.1,
+      "parcelamento": "ou R$ 899 em 10x de R$ 89,90 sem juros",
+      "cupom": "",
+      "imagem": "https://files.tecnoblog.net/wp-content/uploads/2026/10/galaxy-a08-4g-verde.png",
+      "link": "https://meli.la/1u8veAx",
+      "criadoEm": "2026-12-06T20:41:40-03:00"
+    },
+    {
+      "id": "smartwatch-aurafit-g12-gps-3atm-preto",
+      "destaque": false,
       "selo": "🔥 Oferta Imperdível",
       "loja": "Mercado Livre",
       "categoria": "Celulares & Tech",
