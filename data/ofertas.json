@@ -1,10 +1,32 @@
 {
-  "atualizadoEm": "2026-12-06T20:39:15-03:00",
+  "atualizadoEm": "2026-12-06T20:39:52-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "smartphone-motorola-moto-g86-5g-256gb",
+      "id": "smartwatch-aurafit-g12-gps-3atm-preto",
       "destaque": true,
+      "selo": "🔥 Oferta Imperdível",
+      "loja": "Mercado Livre",
+      "categoria": "Celulares & Tech",
+      "titulo": "Smartwatch Aurafit G12, Gps, Resistência À Água 3atm, Preto",
+      "chamada": "GPS, resistente à água e bateria pra semana toda por preço de relógio básico!",
+      "anuncio": "Se você quer acompanhar treino, passos e notificações sem ficar preso no celular, o Aurafit G12 resolve. Ele tem GPS, resistência à água 3atm e pulseira extra, com frete grátis e mais de 500 vendidos. Na loja ainda aparece R$ 40 OFF com cupom.",
+      "beneficios": [
+        "GPS integrado para treinos sem levar o celular",
+        "Resistência à água 3atm para chuva e suor",
+        "Frete grátis e avaliação 4.8 de 5 estrelas"
+      ],
+      "precoAntigo": 419.0,
+      "precoAtual": 335.2,
+      "parcelamento": "6x de R$ 55,87 sem juros",
+      "cupom": "",
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_634437-MLB114100775731_072026-F.jpg",
+      "link": "https://meli.la/1hkHcEe",
+      "criadoEm": "2026-12-06T20:39:52-03:00"
+    },
+    {
+      "id": "smartphone-motorola-moto-g86-5g-256gb",
+      "destaque": false,
       "selo": "🔥 40% OFF no Pix",
       "loja": "Mercado Livre",
       "categoria": "Celulares & Tech",
