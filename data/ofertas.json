@@ -1,10 +1,56 @@
 {
-  "atualizadoEm": "2026-12-07T14:42:11-03:00",
+  "atualizadoEm": "2026-12-07T14:43:21-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "camiseta-lornexis-cavaleiro-listrada-shein",
+      "id": "pulseira-classica-letras-az-corda-trancada-shein",
       "destaque": true,
+      "selo": "🔥 20% OFF • Frete grátis",
+      "loja": "SHEIN",
+      "categoria": "Moda & Beleza",
+      "titulo": "1 Peça Nova Pulseira Clássica com Letras A-Z, Pulseira Minimalista Ajustável de Corda Trançada Colorida para Mulheres, Presente de Joias para Mulheres",
+      "chamada": "Pulseira clássica com letra, a partir de R$ 10,39 — escolha a sua inicial!",
+      "anuncio": "Essa pulseira clássica com letras A-Z é aquele acessório minimalista que vai com tudo: corda trançada colorida, ajustável e com a sua inicial. Perfeita para usar no dia a dia ou presentear alguém especial. E se você é novo na SHEIN, ainda pode usar o cupom de 50% OFF para novo usuário.",
+      "beneficios": [
+        "Letra A-Z: escolha a sua inicial",
+        "Corda trançada colorida e ajustável",
+        "Cupom de 50% OFF para novo usuário"
+      ],
+      "precoAntigo": 12.99,
+      "precoAtual": 10.39,
+      "parcelamento": "a partir de R$ 10,39",
+      "cupom": "",
+      "imagem": "https://img.ltwebstatic.com/images3_spmp/2024/08/27/3e/1724746081f298f55cf06896f264591b4ae699178a_thumbnail_900x.webp",
+      "link": "https://onelink.shein.com/63/6ajnrewx76yv?ismg_ol=9hvMnPea5p7_01_KOC-C",
+      "criadoEm": "2026-12-07T14:43:21-03:00",
+      "expiraEm": "2026-12-08T14:43:21-03:00"
+    },
+    {
+      "id": "chaveiro-cereja-luxuoso-strass-shein",
+      "destaque": false,
+      "selo": "🔥 20% OFF • Frete grátis",
+      "loja": "SHEIN",
+      "categoria": "Moda & Beleza",
+      "titulo": "1 Peça Chaveiro de Cereja Luxuoso e Requintado com Strass Completo, Pingente de Bolsa da Moda, Acessório de Chave de Metal de Alta Qualidade, Presente Favorito para Meninas",
+      "chamada": "Chaveiro de cereja com strass, luxuoso e requintado, por só R$ 19,19!",
+      "anuncio": "Esse chaveiro de cereja com strass completo é aquele detalhe luxuoso que transforma a bolsa e o chaveiro: metal de alta qualidade, brilho requintado e o favorito das meninas. Use o cupom HH5WH24 para garantir o seu. E se você é novo na SHEIN, ainda pode usar o cupom de 50% OFF para novo usuário.",
+      "beneficios": [
+        "Cereja luxuosa com strass completo",
+        "Pingente de bolsa e acessório de chave",
+        "Cupom HH5WH24 para garantir o seu"
+      ],
+      "precoAntigo": 23.99,
+      "precoAtual": 19.19,
+      "parcelamento": "",
+      "cupom": "HH5WH24",
+      "imagem": "https://img.ltwebstatic.com/v4/j/spmp/2026/07/08/49/1783499705dfe93629e3e5b00c3d1f09ebaf682f04_thumbnail_900x.webp",
+      "link": "https://onelink.shein.com/63/6ajnos7g2e92?ismg_ol=HZQfioTDiTD_01_KOC-C",
+      "criadoEm": "2026-12-07T14:43:11-03:00",
+      "expiraEm": "2026-12-08T14:43:11-03:00"
+    },
+    {
+      "id": "camiseta-lornexis-cavaleiro-listrada-shein",
+      "destaque": false,
       "selo": "🔥 20% OFF • Frete grátis",
       "loja": "SHEIN",
       "categoria": "Moda & Beleza",
