@@ -1,10 +1,32 @@
 {
-  "atualizadoEm": "2026-12-06T20:50:50-03:00",
+  "atualizadoEm": "2026-12-07T07:22:43-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "tablet-12gb-ram-512gb-101-polegadas",
+      "id": "fone-bluetooth-p47-preto-lfal",
       "destaque": true,
+      "selo": "🔥 20% OFF • Frete grátis",
+      "loja": "Mercado Livre",
+      "categoria": "Áudio & Games",
+      "titulo": "Fone De Ouvido Bluetooth Sem Fio Regulável P47 Corrida Caminhada Treino Academia Entrada Jogo P2 Mp3 Wireless Para Smartphone Celular Pc Desktop Headphone Gamer Com Microfone Áudio Potente Lfal Preto",
+      "chamada": "Fone Bluetooth P47 por menos de R$ 28, pra treino, jogo e dia a dia!",
+      "anuncio": "Se você quer um fone sem fio barato que serve pra treino, caminhada, jogo e chamada, o P47 resolve. Ele é Bluetooth, regulável, tem microfone e entrada P2, com frete grátis e mais de 10 mil vendidos. Aproveita antes que o preço volte.",
+      "beneficios": [
+        "Bluetooth sem fio com microfone embutido",
+        "Regulável e confortável para treino e corrida",
+        "Frete grátis e avaliação 4.6 de 5 estrelas"
+      ],
+      "precoAntigo": 34.99,
+      "precoAtual": 27.99,
+      "parcelamento": "",
+      "cupom": "",
+      "imagem": "https://cellazul.net/wp-content/uploads/2026/01/fone-p47.jpg",
+      "link": "https://meli.la/1cBNYsY",
+      "criadoEm": "2026-12-07T07:22:43-03:00"
+    },
+    {
+      "id": "tablet-12gb-ram-512gb-101-polegadas",
+      "destaque": false,
       "selo": "🔥 75% OFF no Pix",
       "loja": "Shopee",
       "categoria": "Celulares & Tech",
