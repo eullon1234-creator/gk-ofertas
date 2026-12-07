@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles/main.css?v=20261207-1">
+  <link rel="stylesheet" href="./styles/main.css?v=20261207-3">
 </head>
 <body>
   <a class="skip-link" href="#offersSection">Ir para as ofertas</a>
@@ -71,6 +71,7 @@
       <div class="hero-strip__meta">
         <span class="meta-pill" id="updatedAtBadge">Atualizando catálogo...</span>
         <span class="meta-pill meta-pill--accent" id="totalFoundBadge">0 ofertas</span>
+        <button type="button" class="share-app-btn" id="shareAppBtn">📤 Compartilhar o app</button>
       </div>
     </section>
 
@@ -88,6 +89,7 @@
         <button type="button" class="filter-chip" data-category="Áudio & Games" aria-pressed="false">🎧 Áudio &amp; Games</button>
         <button type="button" class="filter-chip" data-category="Moda & Beleza" aria-pressed="false">👕 Moda &amp; Beleza</button>
         <button type="button" class="filter-chip" data-category="Utilidades" aria-pressed="false">⚡ Utilidades</button>
+        <button type="button" class="filter-chip" data-category="Favoritos" aria-pressed="false">❤️ Favoritos</button>
       </div>
 
       <div class="toolbar">
@@ -107,6 +109,12 @@
           </select>
         </label>
       </div>
+    </section>
+
+    <section id="topClickedSection" class="top-clicked" aria-label="Ofertas mais procuradas" hidden>
+      <h2 class="top-clicked__title">🔥 Mais procuradas</h2>
+      <p class="top-clicked__note">As mais clicadas neste aparelho — a contagem é só do seu celular, não do mundo todo.</p>
+      <div id="topClickedList" class="top-clicked__list"></div>
     </section>
 
     <section id="offersSection" class="offers-section" aria-label="Lista de promoções">
@@ -141,12 +149,16 @@
     <p class="site-footer__note">
       Os preços, fretes e estoques são definidos pelas lojas parceiras e podem mudar sem aviso prévio. Confira o valor final no carrinho antes de concluir a compra.
     </p>
+    <p class="site-footer__share">
+      <button type="button" class="share-app-btn" id="shareAppBtnFooter">📤 Compartilhar o app</button>
+    </p>
   </footer>
 
   <dialog id="offerDialog" class="offer-dialog" closedby="any" aria-labelledby="dialogTitle">
     <div class="offer-dialog__shell">
       <header class="offer-dialog__header">
         <span class="offer-dialog__store" id="dialogStore">Loja</span>
+        <button type="button" id="dialogFavBtn" class="btn-fav btn-fav--dialog" aria-pressed="false">🤍 Favoritar</button>
         <button type="button" id="closeDialogBtn" class="icon-button offer-dialog__close" aria-label="Fechar detalhes da oferta">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
@@ -215,6 +227,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./scripts/app.js?v=20261207-2"></script>
+  <script type="module" src="./scripts/app.js?v=20261207-3"></script>
 </body>
 </html>
