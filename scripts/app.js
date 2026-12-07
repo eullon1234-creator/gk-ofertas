@@ -741,4 +741,66 @@ async function init() {
   }
 }
 
+/* PWA — registra o service worker e o banner "Instalar aplicativo". */
+function setupPwa() {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((error) => {
+        console.error('Falha ao registrar o service worker:', error);
+      });
+    });
+  }
+
+  const banner = document.getElementById('installBanner');
+  const installBtn = document.getElementById('installAppBtn');
+  const closeBtn = document.getElementById('installBannerClose');
+  if (!banner || !installBtn || !closeBtn) return;
+
+  let deferredPrompt = null;
+
+  const hideBanner = () => {
+    banner.hidden = true;
+  };
+
+  closeBtn.addEventListener('click', () => {
+    try {
+      localStorage.setItem('gk-install-dismissed', '1');
+    } catch (error) {
+      // Navegador sem acesso ao storage: só esconde desta vez.
+    }
+    hideBanner();
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try {
+      await deferredPrompt.userChoice;
+    } catch (error) {
+      // Usuário fechou o diálogo sem escolher: nada a fazer.
+    }
+    deferredPrompt = null;
+    hideBanner();
+  });
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    let dismissed = false;
+    try {
+      dismissed = localStorage.getItem('gk-install-dismissed') === '1';
+    } catch (error) {
+      dismissed = false;
+    }
+    if (!dismissed) banner.hidden = false;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    hideBanner();
+  });
+}
+
+setupPwa();
+
 init();

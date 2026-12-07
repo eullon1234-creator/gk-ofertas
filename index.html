@@ -14,10 +14,16 @@
   <meta property="og:locale" content="pt_BR">
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GK OFERTAS">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles/main.css?v=20261206-2">
+  <link rel="stylesheet" href="./styles/main.css?v=20261207-1">
 </head>
 <body>
   <a class="skip-link" href="#offersSection">Ir para as ofertas</a>
@@ -197,8 +203,18 @@
     </div>
   </dialog>
 
+  <div id="installBanner" class="install-banner" hidden>
+    <span class="install-banner__icon" aria-hidden="true">⚡</span>
+    <div class="install-banner__text">
+      <strong>Instale o aplicativo GK OFERTAS</strong>
+      <span>Ofertas novas direto na tela inicial do seu celular.</span>
+    </div>
+    <button type="button" class="install-banner__btn" id="installAppBtn">Instalar</button>
+    <button type="button" class="install-banner__close" id="installBannerClose" aria-label="Fechar aviso de instalação">✕</button>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./scripts/app.js?v=20261206-3"></script>
+  <script type="module" src="./scripts/app.js?v=20261207-1"></script>
 </body>
 </html>
