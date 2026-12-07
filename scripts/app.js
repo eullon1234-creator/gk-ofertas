@@ -7,7 +7,7 @@ const OFFER_TTL_MS = 24 * 60 * 60 * 1000;
 // Cole aqui o App ID do OneSignal (conta grátis) quando criar o app Web Push.
 // Veja o passo a passo em ONESIGNAL_SETUP.md na raiz do repositório.
 // Enquanto estiver vazio (''), a push fica DESATIVADA e o site funciona normal.
-const ONESIGNAL_APP_ID = '';
+const ONESIGNAL_APP_ID = '7a84a490-dd00-4709-967f-16754fc8b164';
 
 // Link curto oficial do app, usado no botão "Compartilhar o app".
 const APP_SHARE_URL = 'https://tinyurl.com/gk-ofertas';
