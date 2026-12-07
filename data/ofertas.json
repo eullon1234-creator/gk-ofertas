@@ -1,10 +1,56 @@
 {
-  "atualizadoEm": "2026-12-07T14:43:21-03:00",
+  "atualizadoEm": "2026-12-07T14:53:39-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "pulseira-classica-letras-az-corda-trancada-shein",
+      "id": "sutia-feminino-canelado-fechamento-frontal-dazy-shein",
       "destaque": true,
+      "selo": "🔥 Frete grátis • 4.62 de avaliação",
+      "loja": "SHEIN",
+      "categoria": "Moda & Beleza",
+      "titulo": "DAZY 1 Peça Sutiã Feminino Canelado com Fechamento Frontal Rosa, Sutiã Acolchoado com Gancho Frontal, Bandeau Sem Alça, Pode Substituir seus Próprios Enchimentos Preferidos",
+      "chamada": "Sutiã canelado com fechamento frontal por só R$ 41,99!",
+      "anuncio": "Esse sutiã DAZY é canelado, acolchoado e com fechamento frontal, super prático e confortável para o dia a dia. O modelo bandeau sem alça combina com tudo e ainda pode substituir seus próprios enchimentos preferidos. E quem é novo na SHEIN ainda ganha o cupom de 50% OFF. Aproveita antes que acabe!",
+      "beneficios": [
+        "Fechamento frontal prático e confortável",
+        "Modelo bandeau sem alça, combina com tudo",
+        "Cupom de 50% OFF para novo usuário"
+      ],
+      "precoAntigo": null,
+      "precoAtual": 41.99,
+      "parcelamento": "",
+      "cupom": "",
+      "imagem": "https://img.ltwebstatic.com/v4/j/spmp/2026/04/23/2d/177693230748d854d97d81a1fcce2faa3926b02fdf_thumbnail_900x.webp",
+      "link": "https://onelink.shein.com/63/6ajokcp95q1h?ismg_ol=1zllXhgMHzJ_01_KOC-C",
+      "criadoEm": "2026-12-07T14:53:39-03:00",
+      "expiraEm": "2026-12-08T14:53:39-03:00"
+    },
+    {
+      "id": "bone-beisebol-classico-6-paineis-estampa-coracao-shein",
+      "destaque": false,
+      "selo": "🔥 10% OFF • Frete grátis",
+      "loja": "SHEIN",
+      "categoria": "Moda & Beleza",
+      "titulo": "1 Peça Boné de Beisebol Clássico de 6 Painéis - Estampa Minimalista de Coração - Chapéu de Sol Respirável e Macio, Uso Diário Unissex",
+      "chamada": "Boné clássico de 6 painéis com coração por R$ 36,86!",
+      "anuncio": "Esse boné clássico de 6 painéis tem estampa minimalista de coração, é respirável, macio e perfeito para o uso diário. Disponível em várias cores, do bege ao azul marinho. E quem é novo na SHEIN ainda ganha o cupom de 50% OFF. Garante o seu antes que acabe!",
+      "beneficios": [
+        "Estampa minimalista de coração",
+        "Respirável e macio para o dia a dia",
+        "Cupom de 50% OFF para novo usuário"
+      ],
+      "precoAntigo": 40.95,
+      "precoAtual": 36.86,
+      "parcelamento": "",
+      "cupom": "",
+      "imagem": "https://img.ltwebstatic.com/v4/p/spmp/2026/05/18/ba/177907410204425a77301aff3c35bee026e7842bff_thumbnail_900x.webp",
+      "link": "https://onelink.shein.com/63/6ajoo6te3urc?ismg_ol=FxxlbIkhH9O_01_KOC-C",
+      "criadoEm": "2026-12-07T14:53:39-03:00",
+      "expiraEm": "2026-12-08T14:53:39-03:00"
+    },
+    {
+      "id": "pulseira-classica-letras-az-corda-trancada-shein",
+      "destaque": false,
       "selo": "🔥 20% OFF • Frete grátis",
       "loja": "SHEIN",
       "categoria": "Moda & Beleza",
