@@ -70,6 +70,7 @@ const els = {
   dialogCurrentPrice: document.getElementById('dialogCurrentPrice'),
   dialogInstallment: document.getElementById('dialogInstallment'),
   dialogBuyLink: document.getElementById('dialogBuyLink'),
+  dialogWhatsAppLink: document.getElementById('dialogWhatsAppLink'),
   toast: document.getElementById('toast'),
 };
 
@@ -268,6 +269,43 @@ async function copyCoupon(couponCode, buttonEl) {
   );
 }
 
+function buildWhatsAppShareText(offer) {
+  const lines = ['🔥 OFERTA GK OFERTAS', '', offer.titulo];
+  if (offer.precoAntigo !== null) {
+    lines.push(
+      `💰 De ${brlFormatter.format(offer.precoAntigo)} por ${brlFormatter.format(offer.precoAtual)} (-${offer.descontoPercentual}%) na ${offer.loja}`
+    );
+  } else {
+    lines.push(`💰 Por ${brlFormatter.format(offer.precoAtual)} na ${offer.loja}`);
+  }
+  if (offer.cupom) lines.push(`🎟️ Cupom: ${offer.cupom}`);
+  lines.push('', `👉 ${offer.link}`, '', 'Via GK OFERTAS: https://tinyurl.com/gk-ofertas');
+  return lines.join('\n');
+}
+
+function buildWhatsAppShareUrl(offer) {
+  return `https://wa.me/?text=${encodeURIComponent(buildWhatsAppShareText(offer))}`;
+}
+
+function buildWhatsAppButton(offer) {
+  const link = document.createElement('a');
+  link.className = 'btn-whatsapp';
+  link.href = buildWhatsAppShareUrl(offer);
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = '📲 Enviar no WhatsApp';
+  return link;
+}
+
+function buildCopyCouponButton(offer) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn-coupon';
+  btn.textContent = `🎟️ Copiar cupom ${offer.cupom}`;
+  btn.addEventListener('click', () => copyCoupon(offer.cupom, btn));
+  return btn;
+}
+
 function createBadge(text, className, storeSlug = '') {
   const span = document.createElement('span');
   span.className = `badge ${className}`;
@@ -439,6 +477,8 @@ function buildOfferCard(offer, index) {
   buyLink.textContent = 'Pegar Oferta →';
 
   footer.append(detailsBtn, buyLink);
+  if (offer.cupom) footer.append(buildCopyCouponButton(offer));
+  footer.append(buildWhatsAppButton(offer));
   article.append(footer);
 
   return article;
@@ -508,6 +548,10 @@ function openOfferDialog(offer) {
   els.dialogInstallment.textContent = offer.parcelamento;
   els.dialogInstallment.hidden = !offer.parcelamento;
   els.dialogBuyLink.href = offer.link;
+
+  if (els.dialogWhatsAppLink) {
+    els.dialogWhatsAppLink.href = buildWhatsAppShareUrl(offer);
+  }
 
   els.dialog.showModal();
 }

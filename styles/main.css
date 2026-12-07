@@ -729,6 +729,37 @@ li {
   inline-size: 100%;
 }
 
+.btn-whatsapp {
+  flex: 1 1 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.72rem 1rem;
+  border-radius: var(--radius-sm);
+  background: #25d366;
+  color: #06281c;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25);
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-whatsapp:hover {
+  background: #4be07f;
+}
+
+.btn-whatsapp:active {
+  transform: scale(0.985);
+}
+
+.btn-whatsapp--full {
+  inline-size: 100%;
+}
+
 /* Container query: adapt wide cards with images into 2-column layout */
 @container card (inline-size > 34rem) {
   .offer-card:has(> img) {
@@ -927,6 +958,8 @@ li {
 }
 
 .offer-dialog__footer {
+  display: grid;
+  gap: 0.5rem;
   padding: 0.875rem 1rem max(0.875rem, env(safe-area-inset-bottom, 0px));
   border-block-start: 1px solid var(--border-subtle);
   background: rgba(9, 11, 16, 0.72);
