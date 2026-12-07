@@ -3,12 +3,12 @@
  * - data/ofertas.json: network-first, com fallback para o último
  *   catálogo em cache, para mostrar as últimas ofertas sem internet.
  */
-const CACHE_NAME = 'gk-ofertas-v6';
+const CACHE_NAME = 'gk-ofertas-v7';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './styles/main.css?v=20261207-3',
-  './scripts/app.js?v=20261207-6',
+  './styles/main.css?v=20261207-4',
+  './scripts/app.js?v=20261207-7',
   './manifest.webmanifest',
   './favicon.svg',
   './icons/icon-192.png',

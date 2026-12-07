@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles/main.css?v=20261207-3">
+  <link rel="stylesheet" href="./styles/main.css?v=20261207-4">
 </head>
 <body>
   <a class="skip-link" href="#offersSection">Ir para as ofertas</a>
@@ -105,6 +105,7 @@
           <span class="select-control__label">Ordenar</span>
           <select id="sortOrder" aria-label="Ordenar ofertas">
             <option value="destaque">Destaques</option>
+            <option value="recentes">Mais recentes</option>
             <option value="desconto">Maior Desconto</option>
             <option value="menor-preco">Menor Preço</option>
           </select>
@@ -134,6 +135,11 @@
           <div class="skeleton-line"></div>
           <div class="skeleton-line"></div>
         </article>
+      </div>
+
+      <div id="loadMoreWrap" class="load-more-wrap" hidden>
+        <p id="loadMoreInfo" class="load-more-wrap__info"></p>
+        <button type="button" id="loadMoreBtn" class="btn-load-more">Mostrar mais ofertas</button>
       </div>
 
       <div id="emptyState" class="empty-state" hidden>
@@ -226,8 +232,10 @@
     <button type="button" class="install-banner__close" id="installBannerClose" aria-label="Fechar aviso de instalação">✕</button>
   </div>
 
+  <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Voltar ao topo" hidden>↑ Topo</button>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./scripts/app.js?v=20261207-6"></script>
+  <script type="module" src="./scripts/app.js?v=20261207-7"></script>
 </body>
 </html>

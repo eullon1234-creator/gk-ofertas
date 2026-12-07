@@ -520,6 +520,11 @@ li {
   color: #ffffff;
 }
 
+.badge--store[data-store='shein'] {
+  background: #f8fafc;
+  color: #090b10;
+}
+
 .badge--fire {
   background: var(--fire-soft);
   border: 1px solid var(--fire-border);
@@ -862,6 +867,7 @@ li {
   max-block-size: min(90dvh, 46rem);
   margin: auto;
   padding: 0;
+  overflow: hidden;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
@@ -917,6 +923,7 @@ li {
 
 .offer-dialog__body {
   overflow-y: auto;
+  min-block-size: 0;
   display: grid;
   gap: 0.875rem;
   padding: 1rem;
@@ -1212,4 +1219,70 @@ li {
 
 .top-clicked__tag {
   flex-shrink: 0;
+}
+
+/* Paginação e botão Voltar ao Topo */
+.load-more-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin-block-start: 1.25rem;
+}
+
+.load-more-wrap[hidden] {
+  display: none;
+}
+
+.load-more-wrap__info {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.btn-load-more {
+  padding: 0.72rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-load-more:hover {
+  border-color: var(--fire);
+  background: var(--fire-soft);
+  color: #ffbfa3;
+}
+
+.back-to-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  padding: 0.6rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--fire-border);
+  background: rgba(18, 23, 34, 0.94);
+  backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+}
+
+.back-to-top:hover {
+  border-color: var(--fire);
+  background: var(--fire);
+  color: #ffffff;
+}
+
+.back-to-top[hidden] {
+  display: none;
 }
