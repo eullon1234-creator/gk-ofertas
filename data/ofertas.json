@@ -1,10 +1,33 @@
 {
-  "atualizadoEm": "2026-12-07T08:59:34-03:00",
+  "atualizadoEm": "2026-12-07T09:22:00-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "black-friday-shein-ate-95-off",
+      "id": "joias-acessorios-shein-ate-90-off",
       "destaque": true,
+      "selo": "💎 Até 90% OFF • Frete grátis",
+      "loja": "SHEIN",
+      "categoria": "Moda & Beleza",
+      "titulo": "Joias e Acessórios SHEIN — Até 90% OFF",
+      "chamada": "Joias e acessórios SHEIN com até 90% OFF, a partir de R$ 15,63!",
+      "anuncio": "Essa é a campanha de joias e acessórios da SHEIN, com até 90% de desconto em brincos, colares, pulseiras e muito mais. É só pesquisar o código LQ8J7EX no aplicativo da SHEIN ou tocar em Pegar Oferta. Quem é novo ainda ganha um cupom extra de 50% OFF. Aproveita antes que a campanha termine.",
+      "beneficios": [
+        "Até 90% OFF em joias e acessórios",
+        "Código LQ8J7EX para pesquisar no app SHEIN",
+        "Cupom extra de 50% OFF para novo usuário"
+      ],
+      "precoAntigo": null,
+      "precoAtual": 15.63,
+      "parcelamento": "a partir de R$ 15,63",
+      "cupom": "LQ8J7EX",
+      "imagem": "https://img.ltwebstatic.com/v4/j/spmp/2026/07/22/d9/178467812433636f4824dbaa786e4d2a413bbbb039_thumbnail_420x.avif",
+      "link": "https://onelink.shein.com/63/6aiudkheppqw",
+      "criadoEm": "2026-12-07T09:22:00-03:00",
+      "expiraEm": "2026-12-14T09:22:00-03:00"
+    },
+    {
+      "id": "black-friday-shein-ate-95-off",
+      "destaque": false,
       "selo": "🔥 Até 95% OFF • Frete grátis",
       "loja": "SHEIN",
       "categoria": "Moda & Beleza",
