@@ -1,10 +1,54 @@
 {
-  "atualizadoEm": "2026-12-07T07:41:12-03:00",
+  "atualizadoEm": "2026-12-07T08:42:19-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "controle-gamepad-gamesir-x5-lite-usb-c",
+      "id": "conjunto-maio-bikini-halter-estampa-coqueiro-shein",
       "destaque": true,
+      "selo": "🔥 Frete grátis • 4.96 de avaliação",
+      "loja": "SHEIN",
+      "categoria": "Moda & Beleza",
+      "titulo": "Swim Lushoire Conjunto de Maiô Bikini Halter com Estampa de Coqueiro para Mulheres, Verão na Praia (Estampa Aleatória)",
+      "chamada": "Conjunto de maiô biquíni com estampa de coqueiro, pronto pro verão!",
+      "anuncio": "Se você quer um biquíni estiloso pra praia ou piscina, esse conjunto halter com estampa de coqueiro resolve. É da Swim Lushoire, com avaliação 4.96 e mais de 1000 comentários, frete grátis e tamanhos do P ao GG. Quem é novo na SHEIN ainda pode usar o cupom de 50% OFF para novo usuário. Aproveita antes que acabe.",
+      "beneficios": [
+        "Estampa de coqueiro, cara de verão",
+        "Tamanhos do P ao GG, com frete grátis",
+        "Avaliação 4.96 com mais de 1000 comentários"
+      ],
+      "precoAntigo": null,
+      "precoAtual": 151.9,
+      "parcelamento": "",
+      "cupom": "",
+      "imagem": "https://img.ltwebstatic.com/v4/j/dps/PS202611070998/5d4bcbb73391c521ba00d951d0eff54b75301fa68f9e42a1ff752aa5a40d5f38_thumbnail_900x.webp",
+      "link": "https://onelink.shein.com/63/6aiqo9y7uk6m?ismg_ol=KE59uv7qZRd_01_KOC-C",
+      "criadoEm": "2026-12-07T08:42:19-03:00"
+    },
+    {
+      "id": "relogio-quartzo-masculino-couro-pu-preto-shein",
+      "destaque": false,
+      "selo": "🔥 Quase esgotado • Frete grátis",
+      "loja": "SHEIN",
+      "categoria": "Moda & Beleza",
+      "titulo": "1 Peça Relógio de Quartzo Masculino com Pulseira de Couro PU Preto, Estilo Casual Vintage Minimalista com Mostrador de Escala e Calendário, Adequado para Uso Diário ou Presente de Férias",
+      "chamada": "Relógio masculino de couro por R$ 71,28, clássico e barato!",
+      "anuncio": "Se você quer um relógio clássico pra uso diário ou pra presentear, esse de quartzo com pulseira de couro PU preto resolve. É estilo vintage minimalista, com calendário, frete grátis e avaliação 4.63. Está quase esgotado, então aproveita antes que acabe.",
+      "beneficios": [
+        "Pulseira de couro PU preto, estilo vintage",
+        "Mostrador com escala e calendário",
+        "Frete grátis e avaliação 4.63 de 5 estrelas"
+      ],
+      "precoAntigo": 77.48,
+      "precoAtual": 71.28,
+      "parcelamento": "",
+      "cupom": "",
+      "imagem": "https://img.ltwebstatic.com/v4/j/spmp/2025/05/26/66/17482500024a9e8b48716c2940b5d0bf09a32c1df8_thumbnail_900x.webp",
+      "link": "https://onelink.shein.com/63/6aiqh5g7nkv4?ismg_ol=0wJOnh6udF8_01_KOC-C",
+      "criadoEm": "2026-12-07T08:42:19-03:00"
+    },
+    {
+      "id": "controle-gamepad-gamesir-x5-lite-usb-c",
+      "destaque": false,
       "selo": "🔥 35% OFF • Frete grátis",
       "loja": "Mercado Livre",
       "categoria": "Áudio & Games",
