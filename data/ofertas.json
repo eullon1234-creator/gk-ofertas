@@ -1,10 +1,32 @@
 {
-  "atualizadoEm": "2026-12-07T07:25:46-03:00",
+  "atualizadoEm": "2026-12-07T07:27:09-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "kit-2-calcas-feminina-pantalona-premium",
+      "id": "espelho-rocco-corpo-inteiro-organico-90x40",
       "destaque": true,
+      "selo": "🔥 38% OFF • Frete grátis",
+      "loja": "Mercado Livre",
+      "categoria": "Casa & Cozinha",
+      "titulo": "Espelho Rocco Corpo Inteiro Organico 90x40 Pinterest Grande Orgânico - Suporte",
+      "chamada": "Espelho orgânico de corpo inteiro por R$ 78,99, o queridinho do Pinterest!",
+      "anuncio": "Se você quer deixar o quarto ou o closet com cara de Pinterest, esse espelho orgânico de corpo inteiro é o toque certo. Ele é grande, 90x40, com suporte, e tem mais de 10 mil vendidos, com frete grátis. Aproveita antes que o preço volte.",
+      "beneficios": [
+        "Corpo inteiro, 90x40, ideal para look do dia",
+        "Formato orgânico, o estilo do Pinterest",
+        "Frete grátis e avaliação 4.8 de 5 estrelas"
+      ],
+      "precoAntigo": 129.0,
+      "precoAtual": 78.99,
+      "parcelamento": "",
+      "cupom": "",
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_671705-MLB118351926475_092026-B-espelho-rocco-corpo-inteiro-organico-90x40-pinterest-grande.jpeg",
+      "link": "https://meli.la/2ojHa84",
+      "criadoEm": "2026-12-07T07:27:09-03:00"
+    },
+    {
+      "id": "kit-2-calcas-feminina-pantalona-premium",
+      "destaque": false,
       "selo": "🔥 27% OFF • Frete grátis",
       "loja": "Mercado Livre",
       "categoria": "Moda & Beleza",
