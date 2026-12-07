@@ -1,6 +1,6 @@
 # Como Usar a Muse IA para Atualizar o GK OFERTAS pelo WhatsApp
 
-O visual do site **GK OFERTAS** fica protegido nos arquivos `index.html`, `styles/main.css` e `scripts/app.js`.  
+O visual do site **GK OFERTAS** fica protegido nos arquivos `index.html`, `styles/main.css`, `scripts/app.js`, `manifest.webmanifest`, `sw.js` e `OneSignalSDKWorker.js`.  
 Para atualizar o site pelo WhatsApp sem risco de estragar o design, a **Muse IA só precisa editar um único arquivo: `data/ofertas.json`**.
 
 ---
@@ -21,7 +21,7 @@ Branch: main
 Arquivo único que você pode editar: data/ofertas.json
 
 REGRAS OBRIGATÓRIAS:
-1. NUNCA altere index.html, styles/main.css ou scripts/app.js. Edite SOMENTE o arquivo data/ofertas.json.
+1. NUNCA altere `index.html`, `styles/main.css`, `scripts/app.js`, `manifest.webmanifest`, `sw.js` ou `OneSignalSDKWorker.js`. Edite SOMENTE o arquivo `data/ofertas.json`.
 2. Sempre que eu te mandar um link de produto em promoção (com ou sem preço, cupom ou foto), adicione o novo item NO TOPO da lista "ofertas" (posição 0) e atualize o campo "atualizadoEm" com a data/hora atual no formato ISO (-03:00).
 3. Se você conseguir ver os detalhes do link, extraia título, loja, preço antigo, preço atual, imagem e link. Se algum dado não aparecer, use exatamente o que eu te informar na mensagem.
 4. CAPRICHE NO ANÚNCIO VENDEDOR em português do Brasil:
@@ -34,9 +34,10 @@ REGRAS OBRIGATÓRIAS:
    - "Áudio & Games"
    - "Moda & Beleza"
    - "Utilidades"
-6. Lojas comuns: "Shopee", "Mercado Livre", "Amazon", "Magalu", "AliExpress".
+6. Lojas comuns: "Mercado Livre", "SHEIN", "Shopee", "Amazon", "Magalu", "AliExpress".
 7. Se não houver cupom, deixe "cupom": "".
-8. Sempre mantenha o JSON válido (sem vírgula sobrando após o último item) e faça commit direto na branch main.
+8. Validade ("expiraEm"): por padrão, defina "expiraEm" como `criadoEm + 72h` (3 dias) no formato ISO (-03:00). Para campanhas especiais (como Black Friday ou cupons semanais), use o prazo informado por mim (ex.: 7 dias). Se omitido, o site aplica 72h automaticamente.
+9. Sempre mantenha o JSON válido (sem vírgula sobrando após o último item) e faça commit direto na branch main.
 
 Modelo exato de cada item dentro de "ofertas":
 {
@@ -59,7 +60,8 @@ Modelo exato de cada item dentro de "ofertas":
   "cupom": "CUPOM10",
   "imagem": "https://url-da-imagem-do-produto",
   "link": "https://seu-link-da-promocao",
-  "criadoEm": "2026-12-06T20:30:00-03:00"
+  "criadoEm": "2026-12-06T20:30:00-03:00",
+  "expiraEm": "2026-12-09T20:30:00-03:00"
 }
 
 Observação: deixe "destaque": true apenas no produto mais recente ou no principal do topo, e mude os antigos para "destaque": false. Responda "Combinado, pronto para atualizar o GK OFERTAS!" se entendeu.

@@ -1,8 +1,8 @@
 const DATA_URL = './data/ofertas.json';
 const PAGE_SIZE = 12;
 
-// Cada anúncio vale por 24h a partir de criadoEm, depois some do site.
-const OFFER_TTL_MS = 24 * 60 * 60 * 1000;
+// Sem expiraEm explícito, cada anúncio vale por 72h (3 dias) a partir de criadoEm.
+const OFFER_TTL_MS = 72 * 60 * 60 * 1000;
 
 // --- OneSignal (notificação push) ---
 // Cole aqui o App ID do OneSignal (conta grátis) quando criar o app Web Push.
