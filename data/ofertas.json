@@ -1,10 +1,33 @@
 {
-  "atualizadoEm": "2026-12-07T15:54:37-03:00",
+  "atualizadoEm": "2026-12-07T16:45:14-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "fone-bluetooth-dapon-h02d-mercado-livre",
+      "id": "conjunto-joias-maillard-vermelho-pingente-u-shein",
       "destaque": true,
+      "selo": "🔥 Frete grátis • 4.00 de avaliação",
+      "loja": "SHEIN",
+      "categoria": "Moda & Beleza",
+      "titulo": "3 Peças Conjunto de Joias Femininas Estilo Luxo Elegante Vintage Maillard Vermelho de Outono/Inverno, Pingente Geométrico em Forma de U Tie Dye + Corrente Plana de Cobra",
+      "chamada": "Conjunto de joias vintage vermelho por só R$ 14,00!",
+      "anuncio": "Luxo vintage em vermelho Maillard: o conjunto de 3 peças traz colar com pingente geométrico em U tie dye e corrente plana de cobra, perfeito para o dia a dia, festas e casamentos. Elegante, retrô e um ótimo presente para a melhor amiga ou namorada. E quem é novo na SHEIN ainda ganha o cupom de 50% OFF.",
+      "beneficios": [
+        "Conjunto de 3 peças: colar e brincos combinando",
+        "Pingente em U tie dye com corrente plana de cobra",
+        "Cupom de 50% OFF para novo usuário"
+      ],
+      "precoAntigo": null,
+      "precoAtual": 14.0,
+      "parcelamento": "",
+      "cupom": "",
+      "imagem": "https://i.etsystatic.com/37815674/r/il/d04287/5155095762/il_570xN.5155095762_djkf.jpg",
+      "link": "https://onelink.shein.com/63/6ajy9p485r0h?shc=2_RMvEzJ7G5E6",
+      "criadoEm": "2026-12-07T16:45:14-03:00",
+      "expiraEm": "2026-12-08T16:45:14-03:00"
+    },
+    {
+      "id": "fone-bluetooth-dapon-h02d-mercado-livre",
+      "destaque": false,
       "selo": "🔥 Frete grátis • 4.9 de avaliação",
       "loja": "Mercado Livre",
       "categoria": "Áudio & Games",
