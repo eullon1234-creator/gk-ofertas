@@ -140,6 +140,10 @@ function normalizeOffer(raw, index) {
     link: getSafeUrl(raw.link),
     criadoEm: typeof raw.criadoEm === 'string' ? raw.criadoEm : '',
     expiraEm: (() => {
+      // Se a oferta trouxer expiraEm próprio (ex.: campanha de 7 dias), respeita ele;
+      // senão, vale 24h a partir de criadoEm.
+      const custom = new Date(raw.expiraEm);
+      if (typeof raw.expiraEm === 'string' && !Number.isNaN(custom.getTime())) return custom.toISOString();
       const date = new Date(raw.criadoEm);
       return Number.isNaN(date.getTime()) ? '' : new Date(date.getTime() + OFFER_TTL_MS).toISOString();
     })(),
@@ -161,10 +165,12 @@ function isOfferExpired(offer) {
 function formatRemaining(remaining) {
   if (remaining <= 0) return 'Oferta encerrada';
   const totalSeconds = Math.floor(remaining / 1000);
-  const hours = Math.floor(totalSeconds / 3600);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
   const pad = (n) => String(n).padStart(2, '0');
+  if (days > 0) return `⏰ Termina em ${days}d ${hours}h ${pad(minutes)}m`;
   if (hours > 0) return `⏰ Termina em ${hours}h ${pad(minutes)}m ${pad(seconds)}s`;
   if (minutes > 0) return `⏰ Termina em ${minutes}m ${pad(seconds)}s`;
   return `⏰ Termina em ${seconds}s`;
