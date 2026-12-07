@@ -1072,6 +1072,17 @@ function setupPwa() {
  * Passo a passo para o Eullon: ONESIGNAL_SETUP.md na raiz do repositório. */
 function setupOneSignal() {
   if (!ONESIGNAL_APP_ID) return;
+  // Botão "Ativar notificações": o Chrome só mostra o pedido de permissão
+  // depois de um toque do usuário, por isso o botão é o caminho principal.
+  window.gkAtivarNotificacoes = async () => {
+    try {
+      const OneSignal = window.gkOneSignal;
+      if (!OneSignal) { alert('Aguarde carregar e toque de novo.'); return; }
+      await OneSignal.Slidedown.promptPush();
+    } catch (error) {
+      console.error('Falha ao pedir permissão de notificação:', error);
+    }
+  };
   const script = document.createElement('script');
   script.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
   script.defer = true;
@@ -1083,12 +1094,25 @@ function setupOneSignal() {
           appId: ONESIGNAL_APP_ID,
           notifyButton: { enable: false },
         });
+        window.gkOneSignal = OneSignal;
+        // Mostra o pedido de permissão sozinho após 4s, se ainda não assinou.
+        setTimeout(async () => {
+          try {
+            const permission = await OneSignal.Notifications.permission;
+            const subscribed = OneSignal.User.PushSubscription.optedIn;
+            if (!permission && !subscribed) await OneSignal.Slidedown.promptPush();
+          } catch (e) { /* sem permissão ainda, o botão resolve */ }
+        }, 4000);
       } catch (error) {
         console.error('Falha ao iniciar o OneSignal:', error);
       }
     });
   };
   document.head.append(script);
+  document.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-ativar-notificacoes]');
+    if (btn) window.gkAtivarNotificacoes();
+  });
 }
 
 setupOneSignal();
