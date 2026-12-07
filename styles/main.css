@@ -1094,3 +1094,122 @@ li {
 .install-banner__close:hover {
   color: var(--text-primary);
 }
+
+/* ---------- Favoritos, compartilhar e mais procuradas (dez/2026) ---------- */
+
+.btn-fav {
+  border: 1px solid var(--border, #2a3348);
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-fav.is-fav {
+  border-color: #ff5a7a;
+  background: rgba(255, 90, 122, 0.15);
+  color: #ff8fa8;
+}
+
+.btn-fav--dialog {
+  margin-left: auto;
+  margin-right: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.share-app-btn {
+  border: 1px solid var(--border, #2a3348);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  background: var(--green);
+  color: #04120c;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.share-app-btn:hover {
+  background: var(--green-hover);
+  color: #ecfdf5;
+}
+
+.site-footer__share {
+  margin-top: 0.75rem;
+}
+
+.top-clicked {
+  margin: 1.25rem 0 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border, #2a3348);
+  border-radius: 16px;
+  background: rgba(255, 90, 31, 0.06);
+}
+
+.top-clicked__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.top-clicked__note {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.top-clicked__list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.top-clicked__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border, #2a3348);
+  border-radius: 12px;
+  background: var(--surface, #121826);
+  color: var(--text-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.top-clicked__rank {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.top-clicked__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.top-clicked__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-clicked__meta {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.top-clicked__tag {
+  flex-shrink: 0;
+}
