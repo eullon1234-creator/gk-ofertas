@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles/main.css?v=20261207-4">
+  <link rel="stylesheet" href="./styles/main.css?v=20261207-5">
 </head>
 <body>
   <a class="skip-link" href="#offersSection">Ir para as ofertas</a>
@@ -110,6 +110,25 @@
             <option value="menor-preco">Menor Preço</option>
           </select>
         </label>
+
+        <div class="layout-toggle" id="layoutToggle" role="group" aria-label="Modo de visualização">
+          <button type="button" class="layout-toggle__btn is-active" data-layout="completo" aria-pressed="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <rect x="1" y="1" width="14" height="6" rx="1.5"/>
+              <rect x="1" y="9" width="14" height="6" rx="1.5"/>
+            </svg>
+            <span>Completo</span>
+          </button>
+          <button type="button" class="layout-toggle__btn" data-layout="compacto" aria-pressed="false">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <rect x="1" y="1" width="6" height="6" rx="1.5"/>
+              <rect x="9" y="1" width="6" height="6" rx="1.5"/>
+              <rect x="1" y="9" width="6" height="6" rx="1.5"/>
+              <rect x="9" y="9" width="6" height="6" rx="1.5"/>
+            </svg>
+            <span>Compacto</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -236,6 +255,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./scripts/app.js?v=20261207-7"></script>
+  <script type="module" src="./scripts/app.js?v=20261207-8"></script>
 </body>
 </html>

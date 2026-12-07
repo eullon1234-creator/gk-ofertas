@@ -17,6 +17,7 @@ const APP_SHARE_URL = 'https://tinyurl.com/gk-ofertas';
 const FAVORITES_KEY = 'gk-favoritos'; // lista de ids de ofertas favoritadas
 const SEEN_PRICES_KEY = 'gk-precos-vistos'; // { id: ultimo precoAtual visto }
 const CLICKS_KEY = 'gk-cliques'; // { id: nº de cliques em "Pegar Oferta" }
+const LAYOUT_KEY = 'gk-layout-mode'; // 'completo' | 'compacto'
 
 const STORE_SLUG_MAP = new Map([
   ['mercado livre', 'mercado-livre'],
@@ -45,12 +46,21 @@ const FALLBACK_IMAGE_SVG =
     </svg>`
   );
 
+function getSavedLayout() {
+  try {
+    return localStorage.getItem(LAYOUT_KEY) === 'compacto' ? 'compacto' : 'completo';
+  } catch {
+    return 'completo';
+  }
+}
+
 const state = {
   allOffers: [],
   category: 'Todas',
   store: 'Todas',
   sort: 'destaque',
   query: '',
+  layout: getSavedLayout(),
   visibleCount: PAGE_SIZE,
   toastTimer: null,
 };
@@ -61,6 +71,7 @@ const els = {
   categoryRail: document.getElementById('categoryRail'),
   storeFilter: document.getElementById('storeFilter'),
   sortOrder: document.getElementById('sortOrder'),
+  layoutToggle: document.getElementById('layoutToggle'),
   offersGrid: document.getElementById('offersGrid'),
   loadMoreWrap: document.getElementById('loadMoreWrap'),
   loadMoreInfo: document.getElementById('loadMoreInfo'),
@@ -538,7 +549,14 @@ function syncFavButtonsForOffer(offerId) {
   const fav = isFavorite(offerId);
   document.querySelectorAll('.btn-fav[data-offer-id]').forEach((btn) => {
     if (btn.dataset.offerId !== offerId) return;
-    btn.textContent = fav ? '❤️ Favoritado' : '🤍 Favoritar';
+    const iconEl = btn.querySelector('.btn-fav__icon');
+    const labelEl = btn.querySelector('.btn-fav__label');
+    if (iconEl && labelEl) {
+      iconEl.textContent = fav ? '❤️' : '🤍';
+      labelEl.textContent = fav ? 'Favoritado' : 'Favoritar';
+    } else {
+      btn.textContent = fav ? '❤️ Favoritado' : '🤍 Favoritar';
+    }
     btn.classList.toggle('is-fav', fav);
     btn.setAttribute('aria-pressed', String(fav));
     btn.setAttribute('aria-label', fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
@@ -557,7 +575,17 @@ function buildFavButton(offer, onToggle) {
   btn.className = 'btn-fav';
   btn.dataset.offerId = offer.id;
   const fav = isFavorite(offer.id);
-  btn.textContent = fav ? '❤️ Favoritado' : '🤍 Favoritar';
+
+  const icon = document.createElement('span');
+  icon.className = 'btn-fav__icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = fav ? '❤️' : '🤍';
+
+  const label = document.createElement('span');
+  label.className = 'btn-fav__label';
+  label.textContent = fav ? 'Favoritado' : 'Favoritar';
+
+  btn.append(icon, label);
   btn.classList.toggle('is-fav', fav);
   btn.setAttribute('aria-pressed', String(fav));
   btn.setAttribute('aria-label', fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
@@ -631,6 +659,7 @@ function buildOfferCard(offer, index) {
         img.src = FALLBACK_IMAGE_SVG;
       }
     });
+    img.addEventListener('click', () => openOfferDialog(offer));
     article.append(img);
   }
 
@@ -647,7 +676,7 @@ function buildOfferCard(offer, index) {
     badgesRow.append(createBadge(`-${offer.descontoPercentual}% OFF`, 'badge--discount'));
   }
   if (getOfferExpiryMs(offer) !== null) {
-    const timerBadge = createBadge(formatCountdown(offer), 'badge--discount');
+    const timerBadge = createBadge(formatCountdown(offer), 'badge--discount badge--timer');
     timerBadge.dataset.expiry = String(getOfferExpiryMs(offer));
     badgesRow.append(timerBadge);
   }
@@ -655,6 +684,7 @@ function buildOfferCard(offer, index) {
   const title = document.createElement('h3');
   title.className = 'offer-card__title';
   title.textContent = offer.titulo;
+  title.addEventListener('click', () => openOfferDialog(offer));
 
   header.append(badgesRow, title);
   article.append(header);
@@ -737,7 +767,14 @@ function buildOfferCard(offer, index) {
   buyLink.href = offer.link;
   buyLink.target = '_blank';
   buyLink.rel = 'noopener noreferrer sponsored';
-  buyLink.textContent = 'Pegar Oferta →';
+  const buyFull = document.createElement('span');
+  buyFull.className = 'btn-buy__full';
+  buyFull.textContent = 'Pegar Oferta →';
+  const buyShort = document.createElement('span');
+  buyShort.className = 'btn-buy__short';
+  buyShort.setAttribute('aria-hidden', 'true');
+  buyShort.textContent = 'Pegar →';
+  buyLink.append(buyFull, buyShort);
   buyLink.addEventListener('click', () => recordClick(offer.id));
 
   footer.append(buildFavButton(offer, () => {
@@ -942,6 +979,27 @@ function populateStoreSelect(offers) {
   els.storeFilter.value = state.store;
 }
 
+function applyLayout(layoutMode, persist = true) {
+  state.layout = layoutMode === 'compacto' ? 'compacto' : 'completo';
+  if (els.offersGrid) {
+    els.offersGrid.dataset.layout = state.layout;
+  }
+  if (els.layoutToggle) {
+    els.layoutToggle.querySelectorAll('.layout-toggle__btn').forEach((btn) => {
+      const active = btn.dataset.layout === state.layout;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+  if (persist) {
+    try {
+      localStorage.setItem(LAYOUT_KEY, state.layout);
+    } catch {
+      // Navegador sem acesso ao storage: mantém apenas na sessão atual.
+    }
+  }
+}
+
 function syncCategoryButtons() {
   const buttons = els.categoryRail.querySelectorAll('.filter-chip');
   buttons.forEach((btn) => {
@@ -978,6 +1036,14 @@ function bindEvents() {
     state.visibleCount = PAGE_SIZE;
     renderOffers();
   });
+
+  if (els.layoutToggle) {
+    els.layoutToggle.addEventListener('click', (event) => {
+      const btn = event.target.closest('.layout-toggle__btn');
+      if (!btn) return;
+      applyLayout(btn.dataset.layout, true);
+    });
+  }
 
   els.resetFiltersBtn.addEventListener('click', () => {
     state.category = 'Todas';
@@ -1056,6 +1122,7 @@ function bindEvents() {
 }
 
 async function init() {
+  applyLayout(state.layout, false);
   bindEvents();
 
   try {
