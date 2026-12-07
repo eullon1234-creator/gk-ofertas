@@ -1,10 +1,32 @@
 {
-  "atualizadoEm": "2026-12-07T08:52:46-03:00",
+  "atualizadoEm": "2026-12-07T08:59:34-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "conjunto-maio-bikini-halter-estampa-coqueiro-shein",
+      "id": "black-friday-shein-ate-95-off",
       "destaque": true,
+      "selo": "🔥 Até 95% OFF • Frete grátis",
+      "loja": "SHEIN",
+      "categoria": "Moda & Beleza",
+      "titulo": "As melhores da Black Friday SHEIN — Até 95% OFF",
+      "chamada": "Black Friday SHEIN com até 95% OFF, a partir de R$ 25,60!",
+      "anuncio": "Se você quer aproveitar a Black Friday da SHEIN, essa é a campanha com os melhores descontos, até 95% OFF e frete grátis. É só pesquisar o código 53LD4UR no aplicativo da SHEIN ou tocar em Pegar Oferta. Quem é novo ainda ganha o pacote de cupons de 50% OFF. Aproveita antes que a campanha termine.",
+      "beneficios": [
+        "Até 95% OFF nos melhores da Black Friday",
+        "Código 53LD4UR para pesquisar no app SHEIN",
+        "Pacote de cupons de 50% OFF para novo usuário"
+      ],
+      "precoAntigo": null,
+      "precoAtual": 25.6,
+      "parcelamento": "a partir de R$ 25,60",
+      "cupom": "53LD4UR",
+      "imagem": "https://img.ltwebstatic.com/v4/j/dps/PS2026112713939/4fa23d50e12c85d4c01130b6d49fccae939da30efefa40ca06be81f1920763c8_thumbnail_420x.avif",
+      "link": "https://onelink.shein.com/63/6ais80ko4cj7",
+      "criadoEm": "2026-12-07T08:59:34-03:00"
+    },
+    {
+      "id": "conjunto-maio-bikini-halter-estampa-coqueiro-shein",
+      "destaque": false,
       "selo": "🔥 52% OFF • Frete grátis",
       "loja": "SHEIN",
       "categoria": "Moda & Beleza",
