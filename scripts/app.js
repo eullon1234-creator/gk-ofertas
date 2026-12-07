@@ -158,17 +158,22 @@ function isOfferExpired(offer) {
   return expiry !== null && Date.now() >= expiry;
 }
 
+function formatRemaining(remaining) {
+  if (remaining <= 0) return 'Oferta encerrada';
+  const totalSeconds = Math.floor(remaining / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  if (hours > 0) return `⏰ Termina em ${hours}h ${pad(minutes)}m ${pad(seconds)}s`;
+  if (minutes > 0) return `⏰ Termina em ${minutes}m ${pad(seconds)}s`;
+  return `⏰ Termina em ${seconds}s`;
+}
+
 function formatCountdown(offer) {
   const expiry = getOfferExpiryMs(offer);
   if (expiry === null) return '';
-  const remaining = expiry - Date.now();
-  if (remaining <= 0) return 'Oferta encerrada';
-  const totalMinutes = Math.floor(remaining / 60000);
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
-  if (hours > 0) return `⏰ Termina em ${hours}h ${String(minutes).padStart(2, '0')}m`;
-  if (minutes > 0) return `⏰ Termina em ${minutes}m`;
-  return '⏰ Termina em menos de 1 min';
+  return formatRemaining(expiry - Date.now());
 }
 
 function updateCountdowns() {
@@ -181,15 +186,7 @@ function updateCountdowns() {
       anyExpired = true;
       return;
     }
-    const totalMinutes = Math.floor(remaining / 60000);
-    const hours = Math.floor(totalMinutes / 60);
-    const minutes = totalMinutes % 60;
-    el.textContent =
-      hours > 0
-        ? `⏰ Termina em ${hours}h ${String(minutes).padStart(2, '0')}m`
-        : minutes > 0
-          ? `⏰ Termina em ${minutes}m`
-          : '⏰ Termina em menos de 1 min';
+    el.textContent = formatRemaining(remaining);
   });
   if (anyExpired) renderOffers();
 }
@@ -734,7 +731,7 @@ async function init() {
 
     populateStoreSelect(state.allOffers);
     renderOffers();
-    setInterval(updateCountdowns, 30000);
+    setInterval(updateCountdowns, 1000);
   } catch (error) {
     console.error('Erro ao carregar ofertas:', error);
     els.offersGrid.setAttribute('aria-busy', 'false');
