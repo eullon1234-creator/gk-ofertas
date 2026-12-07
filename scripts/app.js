@@ -1076,8 +1076,12 @@ function setupOneSignal() {
   // depois de um toque do usuário, por isso o botão é o caminho principal.
   window.gkAtivarNotificacoes = async () => {
     try {
+      // Espera o SDK terminar de carregar (até 20s) em vez de desistir na hora.
+      for (let i = 0; i < 40 && !window.gkOneSignal; i++) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+      }
       const OneSignal = window.gkOneSignal;
-      if (!OneSignal) { alert('Aguarde carregar e toque de novo.'); return; }
+      if (!OneSignal) { alert('Não consegui carregar as notificações. Verifique a internet e recarregue a página.'); return; }
       await OneSignal.Slidedown.promptPush();
     } catch (error) {
       console.error('Falha ao pedir permissão de notificação:', error);
