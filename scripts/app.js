@@ -3,6 +3,20 @@ const DATA_URL = './data/ofertas.json';
 // Cada anúncio vale por 24h a partir de criadoEm, depois some do site.
 const OFFER_TTL_MS = 24 * 60 * 60 * 1000;
 
+// --- OneSignal (notificação push) ---
+// Cole aqui o App ID do OneSignal (conta grátis) quando criar o app Web Push.
+// Veja o passo a passo em ONESIGNAL_SETUP.md na raiz do repositório.
+// Enquanto estiver vazio (''), a push fica DESATIVADA e o site funciona normal.
+const ONESIGNAL_APP_ID = '';
+
+// Link curto oficial do app, usado no botão "Compartilhar o app".
+const APP_SHARE_URL = 'https://tinyurl.com/gk-ofertas';
+
+// Chaves do localStorage (tudo 100% local, neste aparelho).
+const FAVORITES_KEY = 'gk-favoritos'; // lista de ids de ofertas favoritadas
+const SEEN_PRICES_KEY = 'gk-precos-vistos'; // { id: ultimo precoAtual visto }
+const CLICKS_KEY = 'gk-cliques'; // { id: nº de cliques em "Pegar Oferta" }
+
 const STORE_SLUG_MAP = new Map([
   ['mercado livre', 'mercado-livre'],
   ['mercadolivre', 'mercado-livre'],
@@ -71,6 +85,11 @@ const els = {
   dialogInstallment: document.getElementById('dialogInstallment'),
   dialogBuyLink: document.getElementById('dialogBuyLink'),
   dialogWhatsAppLink: document.getElementById('dialogWhatsAppLink'),
+  dialogFavBtn: document.getElementById('dialogFavBtn'),
+  shareAppBtn: document.getElementById('shareAppBtn'),
+  shareAppBtnFooter: document.getElementById('shareAppBtnFooter'),
+  topClickedSection: document.getElementById('topClickedSection'),
+  topClickedList: document.getElementById('topClickedList'),
   toast: document.getElementById('toast'),
 };
 
@@ -225,6 +244,187 @@ function showToast(message) {
   }, 3000);
 }
 
+/* ---------- Favoritos, alerta de preço e cliques (tudo local) ---------- */
+
+function readLocalJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeLocalJson(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Navegador sem acesso ao storage: segue sem salvar.
+  }
+}
+
+function getFavorites() {
+  const list = readLocalJson(FAVORITES_KEY, []);
+  return Array.isArray(list) ? list.filter((id) => typeof id === 'string') : [];
+}
+
+function isFavorite(offerId) {
+  return getFavorites().includes(offerId);
+}
+
+function toggleFavorite(offerId) {
+  const favs = getFavorites();
+  const index = favs.indexOf(offerId);
+  if (index >= 0) {
+    favs.splice(index, 1);
+    showToast('Removido dos favoritos.');
+  } else {
+    favs.push(offerId);
+    showToast('❤️ Adicionado aos favoritos!');
+  }
+  writeLocalJson(FAVORITES_KEY, favs);
+  return favs;
+}
+
+function getClicks() {
+  const map = readLocalJson(CLICKS_KEY, {});
+  return map && typeof map === 'object' ? map : {};
+}
+
+function recordClick(offerId) {
+  const clicks = getClicks();
+  clicks[offerId] = (Number(clicks[offerId]) || 0) + 1;
+  writeLocalJson(CLICKS_KEY, clicks);
+  renderTopClicked();
+}
+
+function getTopClicked(limit = 3) {
+  const clicks = getClicks();
+  return state.allOffers
+    .filter((offer) => !isOfferExpired(offer) && (Number(clicks[offer.id]) || 0) > 0)
+    .map((offer) => ({ offer, count: Number(clicks[offer.id]) }))
+    .sort((a, b) => b.count - a.count || a.offer.orderIndex - b.offer.orderIndex)
+    .slice(0, limit);
+}
+
+function renderTopClicked() {
+  if (!els.topClickedSection || !els.topClickedList) return;
+  // Só mostra quando não há busca ativa, para não misturar com o filtro.
+  const top = state.query.trim() ? [] : getTopClicked(3);
+  if (top.length === 0) {
+    els.topClickedSection.hidden = true;
+    els.topClickedList.replaceChildren();
+    return;
+  }
+  els.topClickedSection.hidden = false;
+  const fragment = document.createDocumentFragment();
+  top.forEach(({ offer, count }, index) => {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'top-clicked__item';
+    item.addEventListener('click', () => openOfferDialog(offer));
+
+    const medal = document.createElement('span');
+    medal.className = 'top-clicked__rank';
+    medal.textContent = ['🥇', '🥈', '🥉'][index] || '🔥';
+    medal.setAttribute('aria-hidden', 'true');
+
+    const info = document.createElement('span');
+    info.className = 'top-clicked__info';
+
+    const title = document.createElement('span');
+    title.className = 'top-clicked__title';
+    title.textContent = offer.titulo;
+
+    const meta = document.createElement('span');
+    meta.className = 'top-clicked__meta';
+    meta.textContent = `${brlFormatter.format(offer.precoAtual)} • ${count} ${count === 1 ? 'clique' : 'cliques'} neste aparelho`;
+
+    info.append(title, meta);
+    item.append(medal, info);
+
+    const tag = document.createElement('span');
+    tag.className = 'badge badge--fire top-clicked__tag';
+    tag.textContent = 'Mais procurada';
+    item.append(tag);
+
+    fragment.append(item);
+  });
+  els.topClickedList.replaceChildren(fragment);
+}
+
+// Compara o preço atual dos favoritos com o último preço visto neste aparelho.
+// Se baixou, avisa com toast. Na primeira vez, só salva os preços, sem alertar.
+function checkPriceDrops() {
+  const seen = readLocalJson(SEEN_PRICES_KEY, {});
+  const seenMap = seen && typeof seen === 'object' ? seen : {};
+  const isFirstRun = Object.keys(seenMap).length === 0;
+  const drops = [];
+
+  for (const offer of state.allOffers) {
+    if (isOfferExpired(offer)) continue;
+    const previous = Number(seenMap[offer.id]);
+    if (Number.isFinite(previous) && previous > offer.precoAtual && isFavorite(offer.id)) {
+      const shortTitle = offer.titulo.length > 40 ? `${offer.titulo.slice(0, 40)}…` : offer.titulo;
+      drops.push({ shortTitle, price: offer.precoAtual });
+    }
+    seenMap[offer.id] = offer.precoAtual;
+  }
+  writeLocalJson(SEEN_PRICES_KEY, seenMap);
+
+  if (isFirstRun || drops.length === 0) return;
+  const first = drops[0];
+  const extra = drops.length > 1 ? ` (+${drops.length - 1} ${drops.length - 1 === 1 ? 'outro' : 'outros'})` : '';
+  showToast(`🔥 O preço de ${first.shortTitle} caiu para ${brlFormatter.format(first.price)}!${extra}`);
+}
+
+/* ---------- Compartilhar o app ---------- */
+
+async function shareApp() {
+  const shareData = {
+    title: 'GK OFERTAS — Achadinhos e Promoções Reais',
+    text: 'GK OFERTAS — promoções reais todos os dias, com cupons! Baixa o app:',
+    url: APP_SHARE_URL,
+  };
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+      return;
+    } catch (error) {
+      // Usuário cancelou o compartilhamento: não mostra erro.
+      if (error && error.name === 'AbortError') return;
+    }
+  }
+  // Sem navigator.share (ex.: computador): copia o link.
+  let copied = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(APP_SHARE_URL);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+  }
+  if (!copied) {
+    const temp = document.createElement('textarea');
+    temp.value = APP_SHARE_URL;
+    temp.setAttribute('readonly', '');
+    temp.style.position = 'fixed';
+    temp.style.opacity = '0';
+    document.body.append(temp);
+    temp.select();
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+    temp.remove();
+  }
+  showToast(copied ? 'Link copiado! Cole onde quiser compartilhar o app.' : `Compartilhe o app: ${APP_SHARE_URL}`);
+}
+
 async function copyCoupon(couponCode, buttonEl) {
   if (!couponCode) return;
   let copied = false;
@@ -306,6 +506,27 @@ function buildCopyCouponButton(offer) {
   btn.className = 'btn-coupon';
   btn.textContent = `🎟️ Copiar cupom ${offer.cupom}`;
   btn.addEventListener('click', () => copyCoupon(offer.cupom, btn));
+  return btn;
+}
+
+function buildFavButton(offer, onToggle) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn-fav';
+  btn.dataset.offerId = offer.id;
+  const sync = () => {
+    const fav = isFavorite(offer.id);
+    btn.textContent = fav ? '❤️ Favoritado' : '🤍 Favoritar';
+    btn.classList.toggle('is-fav', fav);
+    btn.setAttribute('aria-pressed', String(fav));
+    btn.setAttribute('aria-label', fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
+  };
+  sync();
+  btn.addEventListener('click', () => {
+    toggleFavorite(offer.id);
+    sync();
+    if (typeof onToggle === 'function') onToggle();
+  });
   return btn;
 }
 
@@ -478,8 +699,12 @@ function buildOfferCard(offer, index) {
   buyLink.target = '_blank';
   buyLink.rel = 'noopener noreferrer sponsored';
   buyLink.textContent = 'Pegar Oferta →';
+  buyLink.addEventListener('click', () => recordClick(offer.id));
 
-  footer.append(detailsBtn, buyLink);
+  footer.append(buildFavButton(offer, () => {
+    // Se estiver na aba Favoritos e o item foi desfavoritado, some da lista.
+    if (state.category === 'Favoritos') renderOffers();
+  }), detailsBtn, buyLink);
   if (offer.cupom) footer.append(buildCopyCouponButton(offer));
   footer.append(buildWhatsAppButton(offer));
   article.append(footer);
@@ -487,8 +712,27 @@ function buildOfferCard(offer, index) {
   return article;
 }
 
+let currentDialogOffer = null;
+
 function openOfferDialog(offer) {
   if (!els.dialog) return;
+  currentDialogOffer = offer;
+
+  // Botão de favoritar dentro do diálogo.
+  if (els.dialogFavBtn) {
+    const syncDialogFav = () => {
+      const fav = isFavorite(offer.id);
+      els.dialogFavBtn.textContent = fav ? '❤️ Favoritado' : '🤍 Favoritar';
+      els.dialogFavBtn.classList.toggle('is-fav', fav);
+      els.dialogFavBtn.setAttribute('aria-pressed', String(fav));
+    };
+    syncDialogFav();
+    els.dialogFavBtn.onclick = () => {
+      toggleFavorite(offer.id);
+      syncDialogFav();
+      if (state.category === 'Favoritos') renderOffers();
+    };
+  }
 
   els.dialogStore.textContent = `${offer.loja} • ${offer.categoria}`;
   els.dialogImage.src = offer.imagem && offer.imagem !== '#' ? offer.imagem : FALLBACK_IMAGE_SVG;
@@ -564,7 +808,12 @@ function getFilteredOffers() {
 
   const filtered = state.allOffers.filter((offer) => {
     if (isOfferExpired(offer)) return false;
-    const matchCategory = state.category === 'Todas' || offer.categoria === state.category;
+    const matchCategory =
+      state.category === 'Todas'
+        ? true
+        : state.category === 'Favoritos'
+          ? isFavorite(offer.id)
+          : offer.categoria === state.category;
     const matchStore = state.store === 'Todas' || offer.loja === state.store;
     if (!matchCategory || !matchStore) return false;
 
@@ -598,6 +847,7 @@ function getFilteredOffers() {
 function renderOffers() {
   const offers = getFilteredOffers();
   els.offersGrid.setAttribute('aria-busy', 'false');
+  renderTopClicked();
 
   if (offers.length === 0) {
     els.offersGrid.replaceChildren();
@@ -681,6 +931,15 @@ function bindEvents() {
 
   els.closeDialogBtn.addEventListener('click', () => els.dialog.close());
 
+  if (els.dialogBuyLink) {
+    els.dialogBuyLink.addEventListener('click', () => {
+      if (currentDialogOffer) recordClick(currentDialogOffer.id);
+    });
+  }
+
+  if (els.shareAppBtn) els.shareAppBtn.addEventListener('click', shareApp);
+  if (els.shareAppBtnFooter) els.shareAppBtnFooter.addEventListener('click', shareApp);
+
   // Fallback for browsers without <dialog closedby="any"> support (e.g. Safari)
   if (!('closedBy' in HTMLDialogElement.prototype)) {
     els.dialog.addEventListener('click', (event) => {
@@ -736,6 +995,7 @@ async function init() {
     els.liveCountLabel.textContent = `${state.allOffers.length} ofertas`;
 
     populateStoreSelect(state.allOffers);
+    checkPriceDrops();
     renderOffers();
     setInterval(updateCountdowns, 1000);
   } catch (error) {
@@ -806,6 +1066,32 @@ function setupPwa() {
     hideBanner();
   });
 }
+
+/* OneSignal Web Push — só ativa quando ONESIGNAL_APP_ID estiver preenchido.
+ * Sem App ID, nada é carregado e o site funciona exatamente como antes.
+ * Passo a passo para o Eullon: ONESIGNAL_SETUP.md na raiz do repositório. */
+function setupOneSignal() {
+  if (!ONESIGNAL_APP_ID) return;
+  const script = document.createElement('script');
+  script.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+  script.defer = true;
+  script.onload = () => {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(async (OneSignal) => {
+      try {
+        await OneSignal.init({
+          appId: ONESIGNAL_APP_ID,
+          notifyButton: { enable: false },
+        });
+      } catch (error) {
+        console.error('Falha ao iniciar o OneSignal:', error);
+      }
+    });
+  };
+  document.head.append(script);
+}
+
+setupOneSignal();
 
 setupPwa();
 
