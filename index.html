@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles/main.css?v=20261208-1">
+  <link rel="stylesheet" href="./styles/main.css?v=20261208-2">
 </head>
 <body>
   <a class="skip-link" href="#offersSection">Ir para as ofertas</a>
@@ -63,6 +63,7 @@
   </header>
 
   <main id="top" class="main-content container">
+    <div id="catalogView">
     <section class="hero-strip" aria-label="Resumo das ofertas">
       <div class="hero-strip__head">
         <p class="hero-strip__eyebrow" id="topNotice">Ofertas verificadas hoje — aproveite antes que acabe</p>
@@ -179,6 +180,44 @@
         <button type="button" id="resetFiltersBtn" class="btn-reset">Ver todas as ofertas</button>
       </div>
     </section>
+    </div>
+
+    <section id="categoriesView" class="categories-view" aria-label="Categorias e lojas" hidden>
+      <header class="categories-view__header">
+        <h1 class="categories-view__title">Categorias</h1>
+        <p class="categories-view__subtitle" id="categoriesSummary">Explore por loja ou departamento</p>
+      </header>
+
+      <div class="search-box categories-view__search">
+        <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="search"
+          id="categorySearchInput"
+          class="search-box__input"
+          placeholder="Buscar categoria ou loja..."
+          aria-label="Buscar categoria ou loja"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="categories-block" id="categoriesStoresSection">
+        <h2 class="categories-block__title">Lojas parceiras</h2>
+        <div class="store-pills-rail" id="categoriesStoreList" role="list"></div>
+      </div>
+
+      <div class="categories-block" id="categoriesDeptSection">
+        <h2 class="categories-block__title">Departamentos</h2>
+        <div class="dept-list" id="categoriesDeptList" role="list"></div>
+      </div>
+
+      <div class="empty-state categories-empty" id="categoriesEmptyState" hidden>
+        <h2 class="empty-state__title">Nenhuma categoria ou loja encontrada</h2>
+        <p class="empty-state__desc">Tente outro termo para encontrar o departamento ou loja desejada.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer container">
@@ -260,7 +299,7 @@
   </div>
 
   <nav class="bottom-nav" aria-label="Navegação do app">
-    <button type="button" class="bottom-nav__item is-active" id="navHomeBtn" aria-label="Início">
+    <button type="button" class="bottom-nav__item is-active" id="navHomeBtn" aria-label="Início" aria-current="page">
       <span class="bottom-nav__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 10.5L12 3l9 7.5"/>
@@ -303,6 +342,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./scripts/app.js?v=20261208-1"></script>
+  <script type="module" src="./scripts/app.js?v=20261208-2"></script>
 </body>
 </html>

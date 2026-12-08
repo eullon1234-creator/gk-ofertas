@@ -62,6 +62,8 @@ const state = {
   store: 'Todas',
   sort: 'destaque',
   query: '',
+  categoryQuery: '',
+  activeView: 'catalog',
   layout: getSavedLayout(),
   visibleCount: PAGE_SIZE,
   toastTimer: null,
@@ -69,7 +71,17 @@ const state = {
 
 const els = {
   topBar: document.querySelector('.top-bar'),
+  brandLink: document.querySelector('.brand'),
   searchInput: document.getElementById('searchInput'),
+  catalogView: document.getElementById('catalogView'),
+  categoriesView: document.getElementById('categoriesView'),
+  categoriesSummary: document.getElementById('categoriesSummary'),
+  categorySearchInput: document.getElementById('categorySearchInput'),
+  categoriesStoresSection: document.getElementById('categoriesStoresSection'),
+  categoriesStoreList: document.getElementById('categoriesStoreList'),
+  categoriesDeptSection: document.getElementById('categoriesDeptSection'),
+  categoriesDeptList: document.getElementById('categoriesDeptList'),
+  categoriesEmptyState: document.getElementById('categoriesEmptyState'),
   categoryRail: document.getElementById('categoryRail'),
   storeFilter: document.getElementById('storeFilter'),
   sortOrder: document.getElementById('sortOrder'),
@@ -986,12 +998,354 @@ function syncCategoryButtons() {
   });
 }
 
+const CATEGORY_DEFINITIONS = [
+  { id: 'Todas', label: 'Todas as ofertas', icon: 'tag' },
+  { id: 'Celulares & Tech', label: 'Celulares & Tech', icon: 'phone' },
+  { id: 'Casa & Cozinha', label: 'Casa & Cozinha', icon: 'home' },
+  { id: 'Áudio & Games', label: 'Áudio & Games', icon: 'headphones' },
+  { id: 'Moda & Beleza', label: 'Moda & Beleza', icon: 'shirt' },
+  { id: 'Beleza & Cabelo', label: 'Beleza & Cabelo', icon: 'scissors' },
+  { id: 'Joias & Acessórios', label: 'Joias & Acessórios', icon: 'gem' },
+  { id: 'Cuidados Pessoais', label: 'Cuidados Pessoais', icon: 'droplet' },
+  { id: 'Esporte & Lazer', label: 'Esporte & Lazer', icon: 'trophy' },
+  { id: 'Bebês & Crianças', label: 'Bebês & Crianças', icon: 'smile' },
+  { id: 'Automotivo', label: 'Automotivo', icon: 'car' },
+  { id: 'Pet Shop', label: 'Pet Shop', icon: 'paw' },
+  { id: 'Utilidades', label: 'Utilidades', icon: 'box' },
+  { id: 'Favoritos', label: 'Favoritos', icon: 'heart' },
+];
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function createSvgElement(tag, attrs = {}) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    node.setAttribute(key, String(value));
+  }
+  return node;
+}
+
+function createCategoryIconSvg(iconName) {
+  const svg = createSvgElement('svg', {
+    viewBox: '0 0 24 24',
+    width: 19,
+    height: 19,
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': 1.85,
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true',
+  });
+
+  const paths = {
+    tag: [
+      ['path', { d: 'M12 2H4a2 2 0 0 0-2 2v8l9.3 9.3a2 2 0 0 0 2.8 0l6.2-6.2a2 2 0 0 0 0-2.8L12 2z' }],
+      ['circle', { cx: 7, cy: 7, r: 1.2 }],
+    ],
+    phone: [
+      ['rect', { x: 7, y: 2.5, width: 10, height: 19, rx: 2 }],
+      ['line', { x1: 11, y1: 18, x2: 13, y2: 18 }],
+    ],
+    home: [
+      ['path', { d: 'M3 10.5L12 3l9 7.5' }],
+      ['path', { d: 'M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5' }],
+    ],
+    headphones: [
+      ['path', { d: 'M4 14v-2a8 8 0 0 1 16 0v2' }],
+      ['rect', { x: 3, y: 14, width: 3.5, height: 6, rx: 1.5 }],
+      ['rect', { x: 17.5, y: 14, width: 3.5, height: 6, rx: 1.5 }],
+    ],
+    shirt: [
+      ['path', { d: 'M8.5 4l3.5 2 3.5-2 4.5 3-2 4-2-1v10H8V10l-2 1-2-4 4.5-3z' }],
+    ],
+    scissors: [
+      ['circle', { cx: 6.5, cy: 17.5, r: 2.5 }],
+      ['circle', { cx: 17.5, cy: 17.5, r: 2.5 }],
+      ['path', { d: 'M8.3 15.7L19 5' }],
+      ['path', { d: 'M15.7 15.7L5 5' }],
+    ],
+    gem: [
+      ['path', { d: 'M6 4h12l4 5-10 12L2 9l4-5z' }],
+      ['path', { d: 'M2 9h20' }],
+    ],
+    droplet: [
+      ['path', { d: 'M12 3s6 6.8 6 11a6 6 0 1 1-12 0c0-4.2 6-11 6-11z' }],
+    ],
+    trophy: [
+      ['path', { d: 'M8 4h8v6a4 4 0 0 1-8 0V4z' }],
+      ['path', { d: 'M8 6H5a2 2 0 0 0 0 4h3' }],
+      ['path', { d: 'M16 6h3a2 2 0 0 1 0 4h-3' }],
+      ['path', { d: 'M12 14v5' }],
+      ['path', { d: 'M8 20h8' }],
+    ],
+    smile: [
+      ['circle', { cx: 12, cy: 12, r: 9 }],
+      ['path', { d: 'M8.5 14.5a4.5 4.5 0 0 0 7 0' }],
+      ['circle', { cx: 9, cy: 10, r: 0.7 }],
+      ['circle', { cx: 15, cy: 10, r: 0.7 }],
+    ],
+    car: [
+      ['path', { d: 'M5 12l2-5h10l2 5' }],
+      ['rect', { x: 3, y: 12, width: 18, height: 6, rx: 1.5 }],
+      ['circle', { cx: 7, cy: 18, r: 1.5 }],
+      ['circle', { cx: 17, cy: 18, r: 1.5 }],
+    ],
+    paw: [
+      ['circle', { cx: 7, cy: 8.5, r: 1.5 }],
+      ['circle', { cx: 12, cy: 6.5, r: 1.5 }],
+      ['circle', { cx: 17, cy: 8.5, r: 1.5 }],
+      ['path', { d: 'M12 12c-3 0-5 2.5-5 4.5 0 1.4 1.2 2.5 2.5 2.5 1 0 1.7-.5 2.5-.5s1.5.5 2.5.5c1.3 0 2.5-1.1 2.5-2.5 0-2-2-4.5-5-4.5z' }],
+    ],
+    box: [
+      ['path', { d: 'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z' }],
+      ['path', { d: 'M12 12l8-4.5' }],
+      ['path', { d: 'M12 12v9' }],
+      ['path', { d: 'M12 12L4 7.5' }],
+    ],
+    heart: [
+      ['path', { d: 'M12 20.5s-7.5-4.7-9.2-9.2C1.7 8.4 3.4 5 6.8 4.6c2-.2 3.8.8 5.2 2.4 1.4-1.6 3.2-2.6 5.2-2.4 3.4.4 5.1 3.8 4 6.7-1.7 4.5-9.2 9.2-9.2 9.2z' }],
+    ],
+  };
+
+  for (const [shape, attrs] of paths[iconName] || paths.tag) {
+    svg.append(createSvgElement(shape, attrs));
+  }
+  return svg;
+}
+
+function createChevronSvg() {
+  const svg = createSvgElement('svg', {
+    class: 'dept-row__chevron',
+    viewBox: '0 0 24 24',
+    width: 18,
+    height: 18,
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': 2,
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true',
+  });
+  svg.append(createSvgElement('path', { d: 'M9 6l6 6-6 6' }));
+  return svg;
+}
+
+function setNavActive(id) {
+  ['navHomeBtn', 'navFavBtn', 'navCatBtn', 'navAlertsBtn'].forEach((key) => {
+    const btn = els[key];
+    if (!btn) return;
+    const isActive = key === id;
+    btn.classList.toggle('is-active', isActive);
+    if (isActive) {
+      btn.setAttribute('aria-current', 'page');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
+}
+
+function setActiveView(view, activeNavKey = null) {
+  state.activeView = view === 'categories' ? 'categories' : 'catalog';
+  const showCategories = state.activeView === 'categories';
+
+  if (els.catalogView) els.catalogView.hidden = showCategories;
+  if (els.categoriesView) els.categoriesView.hidden = !showCategories;
+
+  if (activeNavKey) {
+    setNavActive(activeNavKey);
+  }
+
+  if (showCategories) {
+    renderCategoriesView();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+}
+
+function renderCategoriesView() {
+  if (!els.categoriesStoreList || !els.categoriesDeptList) return;
+
+  const activeOffers = getActiveOffers();
+  const query = normalizeSearchText(state.categoryQuery.trim());
+
+  // Estatísticas por loja e categoria com base nas ofertas ativas.
+  const storeCounts = new Map();
+  const catStats = new Map();
+  let favCount = 0;
+
+  for (const offer of activeOffers) {
+    if (offer.loja) {
+      storeCounts.set(offer.loja, (storeCounts.get(offer.loja) || 0) + 1);
+    }
+    const current = catStats.get(offer.categoria) || { count: 0, maxDiscount: 0 };
+    current.count += 1;
+    if (offer.descontoPercentual > current.maxDiscount) {
+      current.maxDiscount = offer.descontoPercentual;
+    }
+    catStats.set(offer.categoria, current);
+    if (isFavorite(offer.id)) favCount += 1;
+  }
+
+  if (els.categoriesSummary) {
+    const storeTotal = storeCounts.size;
+    els.categoriesSummary.textContent =
+      activeOffers.length > 0
+        ? `${activeOffers.length} ofertas ativas em ${storeTotal} ${storeTotal === 1 ? 'loja' : 'lojas'}`
+        : 'Explore por loja ou departamento';
+  }
+
+  // Lojas parceiras
+  const sortedStores = [...storeCounts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'))
+    .filter(([storeName]) => !query || normalizeSearchText(storeName).includes(query));
+
+  const storeFragment = document.createDocumentFragment();
+  for (const [storeName, count] of sortedStores) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'store-pill';
+    btn.dataset.store = getStoreSlug(storeName);
+    btn.setAttribute('role', 'listitem');
+    if (state.store === storeName && state.activeView === 'catalog') {
+      btn.classList.add('is-active');
+    }
+
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = storeName;
+
+    const countSpan = document.createElement('span');
+    countSpan.className = 'store-pill__count';
+    countSpan.textContent = String(count);
+
+    btn.append(nameSpan, countSpan);
+    btn.addEventListener('click', () => {
+      state.store = storeName;
+      state.category = 'Todas';
+      state.query = '';
+      state.visibleCount = PAGE_SIZE;
+      if (els.searchInput) els.searchInput.value = '';
+      if (els.storeFilter) els.storeFilter.value = storeName;
+      syncCategoryButtons();
+      setActiveView('catalog', 'navHomeBtn');
+      renderOffers();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+    storeFragment.append(btn);
+  }
+  els.categoriesStoreList.replaceChildren(storeFragment);
+  if (els.categoriesStoresSection) {
+    els.categoriesStoresSection.hidden = sortedStores.length === 0;
+  }
+
+  // Departamentos
+  const filteredDepts = CATEGORY_DEFINITIONS.filter((def) => {
+    if (!query) return true;
+    return (
+      normalizeSearchText(def.label).includes(query) ||
+      normalizeSearchText(def.id).includes(query)
+    );
+  });
+
+  const deptFragment = document.createDocumentFragment();
+  for (const def of filteredDepts) {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'dept-row';
+    row.setAttribute('role', 'listitem');
+    if (state.category === def.id) {
+      row.classList.add('is-active');
+    }
+
+    const iconWrap = document.createElement('span');
+    iconWrap.className = 'dept-row__icon';
+    iconWrap.append(createCategoryIconSvg(def.icon));
+
+    const body = document.createElement('span');
+    body.className = 'dept-row__body';
+
+    const name = document.createElement('span');
+    name.className = 'dept-row__name';
+    name.textContent = def.label;
+
+    const meta = document.createElement('span');
+    meta.className = 'dept-row__meta';
+
+    if (def.id === 'Todas') {
+      const countText = document.createElement('span');
+      countText.textContent = `${activeOffers.length} ativas`;
+      const dot = document.createElement('span');
+      dot.className = 'dept-row__dot';
+      dot.setAttribute('aria-hidden', 'true');
+      meta.append(countText, dot);
+    } else if (def.id === 'Favoritos') {
+      meta.textContent =
+        favCount > 0
+          ? `${favCount} ${favCount === 1 ? 'salva' : 'salvas'}`
+          : 'Nenhum favorito ainda';
+    } else {
+      const stat = catStats.get(def.id) || { count: 0, maxDiscount: 0 };
+      if (stat.count === 0) {
+        meta.textContent = 'Sem ofertas no momento';
+        row.classList.add('is-empty');
+      } else {
+        const label = `${stat.count} ${stat.count === 1 ? 'oferta' : 'ofertas'}`;
+        meta.textContent =
+          stat.maxDiscount > 0 ? `${label} • até -${stat.maxDiscount}%` : label;
+      }
+    }
+
+    body.append(name, meta);
+    row.append(iconWrap, body, createChevronSvg());
+
+    row.addEventListener('click', () => {
+      state.category = def.id;
+      state.store = 'Todas';
+      state.query = '';
+      state.visibleCount = PAGE_SIZE;
+      if (els.searchInput) els.searchInput.value = '';
+      if (els.storeFilter) els.storeFilter.value = 'Todas';
+      syncCategoryButtons();
+      setActiveView('catalog', def.id === 'Favoritos' ? 'navFavBtn' : 'navHomeBtn');
+      renderOffers();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+
+    deptFragment.append(row);
+  }
+  els.categoriesDeptList.replaceChildren(deptFragment);
+  if (els.categoriesDeptSection) {
+    els.categoriesDeptSection.hidden = filteredDepts.length === 0;
+  }
+  if (els.categoriesEmptyState) {
+    els.categoriesEmptyState.hidden =
+      sortedStores.length > 0 || filteredDepts.length > 0;
+  }
+}
+
 function bindEvents() {
+  if (els.brandLink) {
+    els.brandLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      setActiveView('catalog', 'navHomeBtn');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
   els.searchInput.addEventListener('input', (event) => {
     state.query = event.target.value;
     state.visibleCount = PAGE_SIZE;
+    if (state.activeView !== 'catalog') {
+      setActiveView('catalog', 'navHomeBtn');
+    }
     renderOffers();
   });
+
+  if (els.categorySearchInput) {
+    els.categorySearchInput.addEventListener('input', (event) => {
+      state.categoryQuery = event.target.value;
+      renderCategoriesView();
+    });
+  }
 
   els.categoryRail.addEventListener('click', (event) => {
     const btn = event.target.closest('.filter-chip');
@@ -1022,39 +1376,36 @@ function bindEvents() {
     });
   }
 
-  // Navegação inferior do mockup (Início, Favoritos, Categorias, Alertas).
-  // Não é carrinho nem perfil: só atalhos para funções que já existem.
-  const setNavActive = (id) => {
-    ['navHomeBtn', 'navFavBtn', 'navCatBtn', 'navAlertsBtn'].forEach((key) => {
-      if (els[key]) els[key].classList.toggle('is-active', key === id);
-    });
-  };
+  // Navegação inferior (Início, Favoritos, Categorias, Alertas).
   if (els.navHomeBtn) {
     els.navHomeBtn.addEventListener('click', () => {
-      setNavActive('navHomeBtn');
+      if (state.category === 'Favoritos') {
+        state.category = 'Todas';
+        state.visibleCount = PAGE_SIZE;
+        syncCategoryButtons();
+        renderOffers();
+      }
+      setActiveView('catalog', 'navHomeBtn');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
   if (els.navFavBtn) {
     els.navFavBtn.addEventListener('click', () => {
-      setNavActive('navFavBtn');
       state.category = 'Favoritos';
       state.visibleCount = PAGE_SIZE;
       syncCategoryButtons();
+      setActiveView('catalog', 'navFavBtn');
       renderOffers();
-      document.getElementById('offersSection')?.scrollIntoView({ behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
   if (els.navCatBtn) {
     els.navCatBtn.addEventListener('click', () => {
-      setNavActive('navCatBtn');
-      els.categoryRail?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      els.categoryRail?.focus({ preventScroll: true });
+      setActiveView('categories', 'navCatBtn');
     });
   }
   if (els.navAlertsBtn) {
     els.navAlertsBtn.addEventListener('click', () => {
-      setNavActive('navAlertsBtn');
       if (typeof window.gkAtivarNotificacoes === 'function') {
         window.gkAtivarNotificacoes();
       } else {
@@ -1166,6 +1517,7 @@ async function init() {
     populateStoreSelect(activeOffers);
     checkPriceDrops();
     renderOffers();
+    renderCategoriesView();
     setInterval(updateCountdowns, 1000);
   } catch (error) {
     console.error('Erro ao carregar ofertas:', error);
