@@ -1,10 +1,56 @@
 {
-  "atualizadoEm": "2026-12-08T12:30:49-03:00",
+  "atualizadoEm": "2026-12-08T12:53:57-03:00",
   "avisoTopo": "Ofertas verificadas hoje — estoque e cupons podem acabar a qualquer minuto",
   "ofertas": [
     {
-      "id": "jogo-maleta-ferramentas-200-pecas-profissional-domestico-mercado-livre",
+      "id": "jogo-chave-catraca-40-46-pecas-caixa-ferramentas-reparo-carros-shopee",
       "destaque": true,
+      "selo": "🔥 Frete grátis com cupom • 4.8 de avaliação",
+      "loja": "Shopee",
+      "categoria": "Utilidades",
+      "titulo": "40/46 Peças Jogo De Chave Catraca Caixa De Ferramentas para Reparo de Carros",
+      "chamada": "Kit com 40 ou 46 peças por só R$ 28,99 — de R$ 51,98 por quase metade do preço!",
+      "anuncio": "O jogo de chave catraca completo para reparo de carros e serviços em casa: soquetes, catraca reversível e acessórios numa maleta organizada. Avaliação 4.8 com mais de 223 mil avaliações na loja RISESHOP_brasil, por só R$ 28,99!",
+      "beneficios": [
+        "40 ou 46 peças em uma maleta só",
+        "Catraca reversível e soquetes para carro",
+        "Frete grátis com cupom • avaliação 4.8"
+      ],
+      "precoAntigo": 51.98,
+      "precoAtual": 28.99,
+      "parcelamento": "a partir de R$ 28,99",
+      "cupom": "",
+      "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7qukw-lgx02aqw2ya31e",
+      "link": "https://s.shopee.com.br/4fyOwzQUl7",
+      "criadoEm": "2026-12-08T12:53:57-03:00",
+      "expiraEm": "2026-12-11T12:53:57-03:00"
+    },
+    {
+      "id": "pijama-baby-doll-sensual-top-doll-curtinho-sem-bojo-shopee",
+      "destaque": false,
+      "selo": "🔥 Frete grátis com cupom • 4.8 de avaliação",
+      "loja": "Shopee",
+      "categoria": "Moda & Beleza",
+      "titulo": "Pijama Baby Doll Sensual Top Doll Curtinho Sem Bojo",
+      "chamada": "Baby doll curtinho com renda por só R$ 27,90 — de R$ 59,90 por menos da metade!",
+      "anuncio": "O pijama baby doll sensual com top curtinho sem bojo, leve e confortável para dormir ou relaxar. Avaliação 4.8 com 4 mil avaliações na loja Carioca Fit, por só R$ 27,90!",
+      "beneficios": [
+        "Top curtinho sem bojo, super confortável",
+        "Detalhe em renda, caimento leve",
+        "Frete grátis com cupom • avaliação 4.8"
+      ],
+      "precoAntigo": 59.9,
+      "precoAtual": 27.9,
+      "parcelamento": "a partir de R$ 27,90",
+      "cupom": "",
+      "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mbo4c8n1qwmf3a",
+      "link": "https://s.shopee.com.br/5LE5kG0kM3",
+      "criadoEm": "2026-12-08T12:53:57-03:00",
+      "expiraEm": "2026-12-11T12:53:57-03:00"
+    },
+    {
+      "id": "jogo-maleta-ferramentas-200-pecas-profissional-domestico-mercado-livre",
+      "destaque": false,
       "selo": "🔥 Frete grátis • 4.8 de avaliação",
       "loja": "Mercado Livre",
       "categoria": "Utilidades",
