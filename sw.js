@@ -3,12 +3,12 @@
  * - data/ofertas.json: network-first, com fallback para o último
  *   catálogo em cache, para mostrar as últimas ofertas sem internet.
  */
-const CACHE_NAME = 'gk-ofertas-v11';
+const CACHE_NAME = 'gk-ofertas-v12';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './styles/main.css?v=20261207-7',
-  './scripts/app.js?v=20261207-10',
+  './styles/main.css?v=20261208-1',
+  './scripts/app.js?v=20261208-1',
   './manifest.webmanifest',
   './favicon.svg',
   './icons/icon-192.png',
@@ -56,7 +56,7 @@ async function networkFirst(request) {
 }
 
 async function cacheFirst(request) {
-  const cached = await caches.match(request, { ignoreSearch: true });
+  const cached = await caches.match(request);
   if (cached) return cached;
   const response = await fetch(request);
   if (response.ok && request.method === 'GET') {

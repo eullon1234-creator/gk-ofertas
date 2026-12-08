@@ -751,7 +751,7 @@ function buildOfferCard(offer, index) {
   buyLink.rel = 'noopener noreferrer sponsored';
   const buyFull = document.createElement('span');
   buyFull.className = 'btn-buy__full';
-  buyFull.textContent = '🛍️ Comprar';
+  buyFull.textContent = 'Comprar';
   const buyShort = document.createElement('span');
   buyShort.className = 'btn-buy__short';
   buyShort.setAttribute('aria-hidden', 'true');

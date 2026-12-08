@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GK OFERTAS — Achadinhos e Promoções Reais</title>
   <meta name="description" content="Ofertas reais selecionadas todos os dias com cupons exclusivos e descontos de verdade para você economizar direto do celular.">
-  <meta name="theme-color" content="#090B10">
+  <meta name="theme-color" content="#FAF9F7">
 
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles/main.css?v=20261207-7">
+  <link rel="stylesheet" href="./styles/main.css?v=20261208-1">
 </head>
 <body>
   <a class="skip-link" href="#offersSection">Ir para as ofertas</a>
@@ -31,7 +31,11 @@
   <header class="top-bar">
     <div class="top-bar__inner container">
       <a href="#top" class="brand" aria-label="GK OFERTAS - Página inicial">
-        <span class="brand__mark" aria-hidden="true">⚡</span>
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M13 2L4.5 13.5h6l-1.5 8.5 8.5-11.5h-6L13 2z"/>
+          </svg>
+        </span>
         <span class="brand__text">
           <span class="brand__name">GK <strong>OFERTAS</strong></span>
           <span class="brand__live">
@@ -40,30 +44,6 @@
           </span>
         </span>
       </a>
-
-      <div class="layout-toggle" id="layoutToggle" role="group" aria-label="Mudar o layout">
-        <span class="layout-toggle__label" aria-hidden="true">Layout</span>
-        <button type="button" class="layout-toggle__btn is-active" data-layout="normal" aria-pressed="true">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <rect x="1" y="1" width="6" height="6" rx="1.5"/>
-            <rect x="9" y="1" width="6" height="6" rx="1.5"/>
-            <rect x="1" y="9" width="6" height="6" rx="1.5"/>
-            <rect x="9" y="9" width="6" height="6" rx="1.5"/>
-          </svg>
-          <span>Normal</span>
-        </button>
-        <button type="button" class="layout-toggle__btn" data-layout="compacto" aria-pressed="false">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <rect x="1" y="2" width="2" height="2" rx="1"/>
-            <rect x="5" y="2" width="10" height="2" rx="1"/>
-            <rect x="1" y="7" width="2" height="2" rx="1"/>
-            <rect x="5" y="7" width="10" height="2" rx="1"/>
-            <rect x="1" y="12" width="2" height="2" rx="1"/>
-            <rect x="5" y="12" width="10" height="2" rx="1"/>
-          </svg>
-          <span>Compacto</span>
-        </button>
-      </div>
 
       <div class="search-box">
         <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -100,6 +80,25 @@
     </section>
 
     <section class="filters-panel" aria-label="Filtros de ofertas">
+      <div class="layout-toggle" id="layoutToggle" role="group" aria-label="Modo de visualização">
+        <button type="button" class="layout-toggle__btn is-active" data-layout="normal" aria-pressed="true">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <rect x="2" y="1.5" width="12" height="7" rx="1.5"/>
+            <rect x="2" y="10.5" width="8" height="2" rx="1"/>
+            <rect x="2" y="13.5" width="12" height="1.5" rx="0.75"/>
+          </svg>
+          <span>Normal</span>
+        </button>
+        <button type="button" class="layout-toggle__btn" data-layout="compacto" aria-pressed="false">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <rect x="1.5" y="2.25" width="13" height="2" rx="1"/>
+            <rect x="1.5" y="7" width="13" height="2" rx="1"/>
+            <rect x="1.5" y="11.75" width="13" height="2" rx="1"/>
+          </svg>
+          <span>Compacto</span>
+        </button>
+      </div>
+
       <div
         class="category-rail"
         id="categoryRail"
@@ -244,7 +243,7 @@
 
       <footer class="offer-dialog__footer">
         <a id="dialogBuyLink" class="btn-buy btn-buy--full" href="#" target="_blank" rel="noopener noreferrer sponsored">
-          🛍️ Comprar na Loja
+          Comprar na Loja →
         </a>
       </footer>
     </div>
@@ -262,19 +261,40 @@
 
   <nav class="bottom-nav" aria-label="Navegação do app">
     <button type="button" class="bottom-nav__item is-active" id="navHomeBtn" aria-label="Início">
-      <span class="bottom-nav__icon" aria-hidden="true">🏠</span>
+      <span class="bottom-nav__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"/>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+      </span>
       <span class="bottom-nav__label">Início</span>
     </button>
     <button type="button" class="bottom-nav__item" id="navFavBtn" aria-label="Favoritos">
-      <span class="bottom-nav__icon" aria-hidden="true">❤️</span>
+      <span class="bottom-nav__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.7 8.4 3.4 5 6.8 4.6c2-.2 3.8.8 5.2 2.4 1.4-1.6 3.2-2.6 5.2-2.4 3.4.4 5.1 3.8 4 6.7-1.7 4.5-9.2 9.2-9.2 9.2z"/>
+        </svg>
+      </span>
       <span class="bottom-nav__label">Favoritos</span>
     </button>
     <button type="button" class="bottom-nav__item" id="navCatBtn" aria-label="Categorias">
-      <span class="bottom-nav__icon" aria-hidden="true">☰</span>
+      <span class="bottom-nav__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/>
+          <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/>
+          <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/>
+          <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/>
+        </svg>
+      </span>
       <span class="bottom-nav__label">Categorias</span>
     </button>
     <button type="button" class="bottom-nav__item" id="navAlertsBtn" aria-label="Alertas">
-      <span class="bottom-nav__icon" aria-hidden="true">🔔</span>
+      <span class="bottom-nav__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.5 8-2.5 8h17s-2.5-1.5-2.5-8"/>
+          <path d="M13.7 20a2 2 0 0 1-3.4 0"/>
+        </svg>
+      </span>
       <span class="bottom-nav__label">Alertas</span>
     </button>
   </nav>
@@ -283,6 +303,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./scripts/app.js?v=20261207-10"></script>
+  <script type="module" src="./scripts/app.js?v=20261208-1"></script>
 </body>
 </html>
