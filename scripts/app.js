@@ -85,6 +85,9 @@ const els = {
   categoryRail: document.getElementById('categoryRail'),
   storeFilter: document.getElementById('storeFilter'),
   sortOrder: document.getElementById('sortOrder'),
+  activeFilterBar: document.getElementById('activeFilterBar'),
+  activeFilterTags: document.getElementById('activeFilterTags'),
+  clearFilterChipBtn: document.getElementById('clearFilterChipBtn'),
   layoutToggle: document.getElementById('layoutToggle'),
   offersGrid: document.getElementById('offersGrid'),
   loadMoreWrap: document.getElementById('loadMoreWrap'),
@@ -943,6 +946,86 @@ function renderOffers() {
 
   const label = offers.length === 1 ? '1 oferta ativa' : `${offers.length} ofertas ativas`;
   els.totalFoundBadge.textContent = label;
+  renderActiveFilterBar();
+}
+
+function clearActiveFilters({ resetSort = false } = {}) {
+  state.category = 'Todas';
+  state.store = 'Todas';
+  state.query = '';
+  state.visibleCount = PAGE_SIZE;
+  if (resetSort) {
+    state.sort = 'destaque';
+    if (els.sortOrder) els.sortOrder.value = 'destaque';
+  }
+  if (els.searchInput) els.searchInput.value = '';
+  if (els.storeFilter) els.storeFilter.value = 'Todas';
+  syncCategoryButtons();
+  setNavActive('navHomeBtn');
+  renderOffers();
+}
+
+function buildActiveFilterTag(text, onRemove) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'active-filter-tag';
+  btn.setAttribute('aria-label', `Remover filtro ${text}`);
+
+  const label = document.createElement('span');
+  label.textContent = text;
+
+  const close = document.createElement('span');
+  close.className = 'active-filter-tag__close';
+  close.setAttribute('aria-hidden', 'true');
+  close.textContent = '×';
+
+  btn.append(label, close);
+  btn.addEventListener('click', onRemove);
+  return btn;
+}
+
+function renderActiveFilterBar() {
+  if (!els.activeFilterBar || !els.activeFilterTags) return;
+
+  const tags = [];
+  if (state.category !== 'Todas') {
+    tags.push(
+      buildActiveFilterTag(state.category, () => {
+        state.category = 'Todas';
+        state.visibleCount = PAGE_SIZE;
+        syncCategoryButtons();
+        setNavActive('navHomeBtn');
+        renderOffers();
+      })
+    );
+  }
+  if (state.store !== 'Todas') {
+    tags.push(
+      buildActiveFilterTag(`Loja: ${state.store}`, () => {
+        state.store = 'Todas';
+        state.visibleCount = PAGE_SIZE;
+        if (els.storeFilter) els.storeFilter.value = 'Todas';
+        renderOffers();
+      })
+    );
+  }
+  const trimmedQuery = state.query.trim();
+  if (trimmedQuery) {
+    tags.push(
+      buildActiveFilterTag(`Busca: "${trimmedQuery}"`, () => {
+        state.query = '';
+        state.visibleCount = PAGE_SIZE;
+        if (els.searchInput) els.searchInput.value = '';
+        renderOffers();
+      })
+    );
+  }
+
+  els.activeFilterTags.replaceChildren(...tags);
+  els.activeFilterBar.hidden = tags.length === 0;
+  if (els.clearFilterChipBtn) {
+    els.clearFilterChipBtn.textContent = tags.length > 1 ? '✕ Limpar filtros' : '✕ Limpar filtro';
+  }
 }
 
 function populateStoreSelect(offers) {
@@ -1414,17 +1497,14 @@ function bindEvents() {
     });
   }
 
+  if (els.clearFilterChipBtn) {
+    els.clearFilterChipBtn.addEventListener('click', () => {
+      clearActiveFilters();
+    });
+  }
+
   els.resetFiltersBtn.addEventListener('click', () => {
-    state.category = 'Todas';
-    state.store = 'Todas';
-    state.sort = 'destaque';
-    state.query = '';
-    state.visibleCount = PAGE_SIZE;
-    els.searchInput.value = '';
-    els.storeFilter.value = 'Todas';
-    els.sortOrder.value = 'destaque';
-    syncCategoryButtons();
-    renderOffers();
+    clearActiveFilters({ resetSort: true });
   });
 
   if (els.loadMoreBtn) {
