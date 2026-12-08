@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles/main.css?v=20261207-5">
+  <link rel="stylesheet" href="./styles/main.css?v=20261207-6">
 </head>
 <body>
   <a class="skip-link" href="#offersSection">Ir para as ofertas</a>
@@ -41,6 +41,30 @@
         </span>
       </a>
 
+      <div class="layout-toggle" id="layoutToggle" role="group" aria-label="Mudar o layout">
+        <span class="layout-toggle__label" aria-hidden="true">Layout</span>
+        <button type="button" class="layout-toggle__btn is-active" data-layout="normal" aria-pressed="true">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <rect x="1" y="1" width="6" height="6" rx="1.5"/>
+            <rect x="9" y="1" width="6" height="6" rx="1.5"/>
+            <rect x="1" y="9" width="6" height="6" rx="1.5"/>
+            <rect x="9" y="9" width="6" height="6" rx="1.5"/>
+          </svg>
+          <span>Normal</span>
+        </button>
+        <button type="button" class="layout-toggle__btn" data-layout="compacto" aria-pressed="false">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <rect x="1" y="2" width="2" height="2" rx="1"/>
+            <rect x="5" y="2" width="10" height="2" rx="1"/>
+            <rect x="1" y="7" width="2" height="2" rx="1"/>
+            <rect x="5" y="7" width="10" height="2" rx="1"/>
+            <rect x="1" y="12" width="2" height="2" rx="1"/>
+            <rect x="5" y="12" width="10" height="2" rx="1"/>
+          </svg>
+          <span>Compacto</span>
+        </button>
+      </div>
+
       <div class="search-box">
         <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="7"/>
@@ -50,8 +74,8 @@
           type="search"
           id="searchInput"
           class="search-box__input"
-          placeholder="Buscar produto, loja ou cupom..."
-          aria-label="Buscar produto, loja ou cupom"
+          placeholder="Buscar ofertas, produtos, lojas..."
+          aria-label="Buscar ofertas, produtos, lojas"
           autocomplete="off"
         >
       </div>
@@ -62,15 +86,14 @@
     <section class="hero-strip" aria-label="Resumo das ofertas">
       <div class="hero-strip__head">
         <p class="hero-strip__eyebrow" id="topNotice">Ofertas verificadas hoje — aproveite antes que acabe</p>
-        <h1 class="hero-strip__title">Achadinhos que <span class="text-fire">valem cada centavo</span></h1>
-        <p class="hero-strip__subtitle">
-          Separamos promoções reais com preço baixo de verdade, explicamos o porquê de valer a pena e deixamos o cupom pronto para copiar em 1 toque.
+        <h1 class="hero-strip__title">Ofertas e promoções em tempo real</h1>
+        <p class="hero-strip__summary">
+          <strong>Ofertas em destaque • <span id="totalFoundBadge">0 ofertas</span></strong>
+          <span class="hero-strip__updated" id="updatedAtBadge">Atualizando catálogo...</span>
         </p>
       </div>
 
       <div class="hero-strip__meta">
-        <span class="meta-pill" id="updatedAtBadge">Atualizando catálogo...</span>
-        <span class="meta-pill meta-pill--accent" id="totalFoundBadge">0 ofertas</span>
         <button type="button" class="share-app-btn" id="shareAppBtn">📤 Compartilhar o app</button>
         <button type="button" class="share-app-btn" id="notifyBtn" data-ativar-notificacoes>🔔 Ativar notificações</button>
       </div>
@@ -118,24 +141,6 @@
           </select>
         </label>
 
-        <div class="layout-toggle" id="layoutToggle" role="group" aria-label="Modo de visualização">
-          <button type="button" class="layout-toggle__btn is-active" data-layout="completo" aria-pressed="true">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
-              <rect x="1" y="1" width="14" height="6" rx="1.5"/>
-              <rect x="1" y="9" width="14" height="6" rx="1.5"/>
-            </svg>
-            <span>Completo</span>
-          </button>
-          <button type="button" class="layout-toggle__btn" data-layout="compacto" aria-pressed="false">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
-              <rect x="1" y="1" width="6" height="6" rx="1.5"/>
-              <rect x="9" y="1" width="6" height="6" rx="1.5"/>
-              <rect x="1" y="9" width="6" height="6" rx="1.5"/>
-              <rect x="9" y="9" width="6" height="6" rx="1.5"/>
-            </svg>
-            <span>Compacto</span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -239,10 +244,7 @@
 
       <footer class="offer-dialog__footer">
         <a id="dialogBuyLink" class="btn-buy btn-buy--full" href="#" target="_blank" rel="noopener noreferrer sponsored">
-          Pegar Oferta na Loja →
-        </a>
-        <a id="dialogWhatsAppLink" class="btn-whatsapp btn-whatsapp--full" href="#" target="_blank" rel="noopener noreferrer">
-          📲 Enviar no WhatsApp
+          🛍️ Comprar na Loja
         </a>
       </footer>
     </div>
@@ -258,10 +260,29 @@
     <button type="button" class="install-banner__close" id="installBannerClose" aria-label="Fechar aviso de instalação">✕</button>
   </div>
 
+  <nav class="bottom-nav" aria-label="Navegação do app">
+    <button type="button" class="bottom-nav__item is-active" id="navHomeBtn" aria-label="Início">
+      <span class="bottom-nav__icon" aria-hidden="true">🏠</span>
+      <span class="bottom-nav__label">Início</span>
+    </button>
+    <button type="button" class="bottom-nav__item" id="navFavBtn" aria-label="Favoritos">
+      <span class="bottom-nav__icon" aria-hidden="true">❤️</span>
+      <span class="bottom-nav__label">Favoritos</span>
+    </button>
+    <button type="button" class="bottom-nav__item" id="navCatBtn" aria-label="Categorias">
+      <span class="bottom-nav__icon" aria-hidden="true">☰</span>
+      <span class="bottom-nav__label">Categorias</span>
+    </button>
+    <button type="button" class="bottom-nav__item" id="navAlertsBtn" aria-label="Alertas">
+      <span class="bottom-nav__icon" aria-hidden="true">🔔</span>
+      <span class="bottom-nav__label">Alertas</span>
+    </button>
+  </nav>
+
   <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Voltar ao topo" hidden>↑ Topo</button>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./scripts/app.js?v=20261207-9"></script>
+  <script type="module" src="./scripts/app.js?v=20261207-10"></script>
 </body>
 </html>

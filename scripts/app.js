@@ -16,8 +16,8 @@ const APP_SHARE_URL = 'https://tinyurl.com/gk-ofertas';
 // Chaves do localStorage (tudo 100% local, neste aparelho).
 const FAVORITES_KEY = 'gk-favoritos'; // lista de ids de ofertas favoritadas
 const SEEN_PRICES_KEY = 'gk-precos-vistos'; // { id: ultimo precoAtual visto }
-const CLICKS_KEY = 'gk-cliques'; // { id: nº de cliques em "Pegar Oferta" }
-const LAYOUT_KEY = 'gk-layout-mode'; // 'completo' | 'compacto'
+const CLICKS_KEY = 'gk-cliques'; // { id: nº de cliques em "Comprar" }
+const LAYOUT_KEY = 'gk-layout-mode'; // 'normal' | 'compacto' ('completo', nome antigo, vira 'normal')
 
 const STORE_SLUG_MAP = new Map([
   ['mercado livre', 'mercado-livre'],
@@ -48,9 +48,11 @@ const FALLBACK_IMAGE_SVG =
 
 function getSavedLayout() {
   try {
-    return localStorage.getItem(LAYOUT_KEY) === 'compacto' ? 'compacto' : 'completo';
+    const saved = localStorage.getItem(LAYOUT_KEY);
+    if (saved === 'compacto') return 'compacto';
+    return 'normal'; // 'completo' (nome antigo) também vira 'normal'
   } catch {
-    return 'completo';
+    return 'normal';
   }
 }
 
@@ -102,12 +104,15 @@ const els = {
   dialogCurrentPrice: document.getElementById('dialogCurrentPrice'),
   dialogInstallment: document.getElementById('dialogInstallment'),
   dialogBuyLink: document.getElementById('dialogBuyLink'),
-  dialogWhatsAppLink: document.getElementById('dialogWhatsAppLink'),
   dialogFavBtn: document.getElementById('dialogFavBtn'),
   shareAppBtn: document.getElementById('shareAppBtn'),
   shareAppBtnFooter: document.getElementById('shareAppBtnFooter'),
   topClickedSection: document.getElementById('topClickedSection'),
   topClickedList: document.getElementById('topClickedList'),
+  navHomeBtn: document.getElementById('navHomeBtn'),
+  navFavBtn: document.getElementById('navFavBtn'),
+  navCatBtn: document.getElementById('navCatBtn'),
+  navAlertsBtn: document.getElementById('navAlertsBtn'),
   toast: document.getElementById('toast'),
 };
 
@@ -512,37 +517,9 @@ async function copyCoupon(couponCode, buttonEl) {
 
   showToast(
     copied
-      ? `Cupom ${couponCode} copiado! Agora toque em "Pegar Oferta".`
+      ? `Cupom ${couponCode} copiado! Agora toque em "Comprar".`
       : `Use o cupom ${couponCode} no carrinho da loja.`
   );
-}
-
-function buildWhatsAppShareText(offer) {
-  const lines = ['🔥 OFERTA GK OFERTAS', '', offer.titulo];
-  if (offer.precoAntigo !== null) {
-    lines.push(
-      `💰 De ${brlFormatter.format(offer.precoAntigo)} por ${brlFormatter.format(offer.precoAtual)} (-${offer.descontoPercentual}%) na ${offer.loja}`
-    );
-  } else {
-    lines.push(`💰 Por ${brlFormatter.format(offer.precoAtual)} na ${offer.loja}`);
-  }
-  if (offer.cupom) lines.push(`🎟️ Cupom: ${offer.cupom}`);
-  lines.push('', `👉 ${offer.link}`, '', 'Via GK OFERTAS: https://tinyurl.com/gk-ofertas');
-  return lines.join('\n');
-}
-
-function buildWhatsAppShareUrl(offer) {
-  return `https://wa.me/?text=${encodeURIComponent(buildWhatsAppShareText(offer))}`;
-}
-
-function buildWhatsAppButton(offer) {
-  const link = document.createElement('a');
-  link.className = 'btn-whatsapp';
-  link.href = buildWhatsAppShareUrl(offer);
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = '📲 Enviar no WhatsApp';
-  return link;
 }
 
 function syncFavButtonsForOffer(offerId) {
@@ -673,7 +650,7 @@ function buildOfferCard(offer, index) {
     badgesRow.append(createBadge(offer.selo, 'badge--fire'));
   }
   if (offer.descontoPercentual > 0) {
-    badgesRow.append(createBadge(`-${offer.descontoPercentual}% OFF`, 'badge--discount'));
+    badgesRow.append(createBadge(`-${offer.descontoPercentual}%`, 'badge--discount'));
   }
   if (getOfferExpiryMs(offer) !== null) {
     const timerBadge = createBadge(formatCountdown(offer), 'badge--discount badge--timer');
@@ -738,11 +715,16 @@ function buildOfferCard(offer, index) {
   currentPrice.textContent = brlFormatter.format(offer.precoAtual);
   priceBlock.append(currentPrice);
 
-  if (offer.parcelamento) {
-    const installment = document.createElement('p');
-    installment.className = 'price-installment';
-    installment.textContent = offer.parcelamento;
-    priceBlock.append(installment);
+  // Linha verde do mockup: "✓ Frete grátis • Em até 10x ... sem juros"
+  // Só usa o que existe nos dados (selo e parcelamento); nada inventado.
+  const shippingParts = [];
+  if (offer.selo && /frete grátis/i.test(offer.selo)) shippingParts.push('Frete grátis');
+  if (offer.parcelamento) shippingParts.push(offer.parcelamento);
+  if (shippingParts.length > 0) {
+    const shipping = document.createElement('p');
+    shipping.className = 'price-shipping';
+    shipping.textContent = `✓ ${shippingParts.join(' • ')}`;
+    priceBlock.append(shipping);
   }
 
   content.append(priceBlock);
@@ -769,11 +751,11 @@ function buildOfferCard(offer, index) {
   buyLink.rel = 'noopener noreferrer sponsored';
   const buyFull = document.createElement('span');
   buyFull.className = 'btn-buy__full';
-  buyFull.textContent = 'Pegar Oferta →';
+  buyFull.textContent = '🛍️ Comprar';
   const buyShort = document.createElement('span');
   buyShort.className = 'btn-buy__short';
   buyShort.setAttribute('aria-hidden', 'true');
-  buyShort.textContent = 'Pegar →';
+  buyShort.textContent = 'Comprar';
   buyLink.append(buyFull, buyShort);
   buyLink.addEventListener('click', () => recordClick(offer.id));
 
@@ -781,7 +763,6 @@ function buildOfferCard(offer, index) {
     // Se estiver na aba Favoritos e o item foi desfavoritado, some da lista.
     if (state.category === 'Favoritos') renderOffers();
   }), detailsBtn, buyLink);
-  footer.append(buildWhatsAppButton(offer));
   article.append(footer);
 
   return article;
@@ -870,10 +851,6 @@ function openOfferDialog(offer) {
   els.dialogInstallment.textContent = offer.parcelamento;
   els.dialogInstallment.hidden = !offer.parcelamento;
   els.dialogBuyLink.href = offer.link;
-
-  if (els.dialogWhatsAppLink) {
-    els.dialogWhatsAppLink.href = buildWhatsAppShareUrl(offer);
-  }
 
   els.dialog.showModal();
 }
@@ -980,7 +957,7 @@ function populateStoreSelect(offers) {
 }
 
 function applyLayout(layoutMode, persist = true) {
-  state.layout = layoutMode === 'compacto' ? 'compacto' : 'completo';
+  state.layout = layoutMode === 'compacto' ? 'compacto' : 'normal';
   if (els.offersGrid) {
     els.offersGrid.dataset.layout = state.layout;
   }
@@ -1042,6 +1019,47 @@ function bindEvents() {
       const btn = event.target.closest('.layout-toggle__btn');
       if (!btn) return;
       applyLayout(btn.dataset.layout, true);
+    });
+  }
+
+  // Navegação inferior do mockup (Início, Favoritos, Categorias, Alertas).
+  // Não é carrinho nem perfil: só atalhos para funções que já existem.
+  const setNavActive = (id) => {
+    ['navHomeBtn', 'navFavBtn', 'navCatBtn', 'navAlertsBtn'].forEach((key) => {
+      if (els[key]) els[key].classList.toggle('is-active', key === id);
+    });
+  };
+  if (els.navHomeBtn) {
+    els.navHomeBtn.addEventListener('click', () => {
+      setNavActive('navHomeBtn');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  if (els.navFavBtn) {
+    els.navFavBtn.addEventListener('click', () => {
+      setNavActive('navFavBtn');
+      state.category = 'Favoritos';
+      state.visibleCount = PAGE_SIZE;
+      syncCategoryButtons();
+      renderOffers();
+      document.getElementById('offersSection')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+  if (els.navCatBtn) {
+    els.navCatBtn.addEventListener('click', () => {
+      setNavActive('navCatBtn');
+      els.categoryRail?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      els.categoryRail?.focus({ preventScroll: true });
+    });
+  }
+  if (els.navAlertsBtn) {
+    els.navAlertsBtn.addEventListener('click', () => {
+      setNavActive('navAlertsBtn');
+      if (typeof window.gkAtivarNotificacoes === 'function') {
+        window.gkAtivarNotificacoes();
+      } else {
+        showToast('Toque em "🔔 Ativar notificações" no topo para receber alertas de ofertas.');
+      }
     });
   }
 
