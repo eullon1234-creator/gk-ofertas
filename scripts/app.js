@@ -216,7 +216,7 @@ function normalizeOffer(raw, index) {
     })(),
     expiraEm: (() => {
       // Se a oferta trouxer expiraEm próprio (ex.: campanha de 7 dias), respeita ele;
-      // senão, vale 24h a partir de criadoEm.
+      // senão, vale 72h (3 dias) a partir de criadoEm.
       const custom = new Date(raw.expiraEm);
       if (typeof raw.expiraEm === 'string' && !Number.isNaN(custom.getTime())) return custom.toISOString();
       const date = new Date(raw.criadoEm);
@@ -1673,8 +1673,11 @@ function setupPwa() {
  * Passo a passo para o Eullon: ONESIGNAL_SETUP.md na raiz do repositório. */
 function setupOneSignal() {
   if (!ONESIGNAL_APP_ID) return;
-  // Botão "Ativar notificações": o Chrome só mostra o pedido de permissão
-  // depois de um toque do usuário, por isso o botão é o caminho principal.
+  const basePath = new URL('./', window.location.href).pathname;
+  const swPath = `${basePath}sw.js`.replace(/^\/+/, '');
+
+  // Botão "Ativar notificações": o pedido de permissão só acontece após toque do usuário,
+  // evitando bloqueio silencioso em celulares.
   window.gkAtivarNotificacoes = async () => {
     try {
       // Espera o SDK terminar de carregar (até 20s) em vez de desistir na hora.
@@ -1682,12 +1685,21 @@ function setupOneSignal() {
         await new Promise((resolve) => setTimeout(resolve, 500));
       }
       const OneSignal = window.gkOneSignal;
-      if (!OneSignal) { alert('Não consegui carregar as notificações. Verifique a internet e recarregue a página.'); return; }
+      if (!OneSignal) {
+        showToast('Não consegui carregar as notificações. Verifique a internet e tente novamente.');
+        return;
+      }
+      if (OneSignal.User?.PushSubscription?.optedIn) {
+        showToast('🔔 Suas notificações já estão ativadas!');
+        return;
+      }
       await OneSignal.Slidedown.promptPush();
     } catch (error) {
       console.error('Falha ao pedir permissão de notificação:', error);
+      showToast('Não foi possível abrir o pedido de notificações neste navegador.');
     }
   };
+
   const script = document.createElement('script');
   script.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
   script.defer = true;
@@ -1698,16 +1710,10 @@ function setupOneSignal() {
         await OneSignal.init({
           appId: ONESIGNAL_APP_ID,
           notifyButton: { enable: false },
+          serviceWorkerPath: swPath,
+          serviceWorkerParam: { scope: basePath },
         });
         window.gkOneSignal = OneSignal;
-        // Mostra o pedido de permissão sozinho após 4s, se ainda não assinou.
-        setTimeout(async () => {
-          try {
-            const permission = await OneSignal.Notifications.permission;
-            const subscribed = OneSignal.User.PushSubscription.optedIn;
-            if (!permission && !subscribed) await OneSignal.Slidedown.promptPush();
-          } catch (e) { /* sem permissão ainda, o botão resolve */ }
-        }, 4000);
       } catch (error) {
         console.error('Falha ao iniciar o OneSignal:', error);
       }

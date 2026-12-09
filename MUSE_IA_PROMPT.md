@@ -33,11 +33,19 @@ REGRAS OBRIGATÓRIAS:
    - "Casa & Cozinha"
    - "Áudio & Games"
    - "Moda & Beleza"
+   - "Beleza & Cabelo"
+   - "Joias & Acessórios"
+   - "Cuidados Pessoais"
+   - "Esporte & Lazer"
+   - "Bebês & Crianças"
+   - "Automotivo"
+   - "Pet Shop"
    - "Utilidades"
 6. Lojas comuns: "Mercado Livre", "SHEIN", "Shopee", "Amazon", "Magalu", "AliExpress".
 7. Se não houver cupom, deixe "cupom": "".
 8. Validade ("expiraEm"): por padrão, defina "expiraEm" como `criadoEm + 72h` (3 dias) no formato ISO (-03:00). Para campanhas especiais (como Black Friday ou cupons semanais), use o prazo informado por mim (ex.: 7 dias). Se omitido, o site aplica 72h automaticamente.
-9. Sempre mantenha o JSON válido (sem vírgula sobrando após o último item) e faça commit direto na branch main.
+9. Limpeza de expiradas: ao adicionar novas ofertas, remova da lista os itens cujo "expiraEm" já passou da data/hora atual para manter o arquivo leve e rápido no celular.
+10. Sempre mantenha o JSON válido (sem vírgula sobrando após o último item) e faça commit direto na branch main.
 
 Modelo exato de cada item dentro de "ofertas":
 {

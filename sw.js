@@ -1,14 +1,22 @@
-/* Service worker do GK OFERTAS (PWA).
+/* Service worker do GK OFERTAS (PWA + OneSignal Web Push).
+ * - Unifica o cache offline do PWA com o worker de push do OneSignal
+ *   para evitar conflito entre dois service workers no mesmo escopo.
  * - Arquivos estáticos: cache-first (app abre offline).
  * - data/ofertas.json: network-first, com fallback para o último
  *   catálogo em cache, para mostrar as últimas ofertas sem internet.
  */
-const CACHE_NAME = 'gk-ofertas-v14';
+try {
+  importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDKWorker.js');
+} catch (error) {
+  // Se estiver offline no registro inicial, o PWA continua funcionando.
+}
+
+const CACHE_NAME = 'gk-ofertas-v15';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './styles/main.css?v=20261208-3',
-  './scripts/app.js?v=20261208-3',
+  './scripts/app.js?v=20261209-1',
   './manifest.webmanifest',
   './favicon.svg',
   './icons/icon-192.png',

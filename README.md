@@ -10,7 +10,7 @@ Vitrine mobile-first de achadinhos e promoções reais com foco em conversão pe
 
 ```text
 ├── index.html          # Estrutura semântica e modal nativo <dialog>
-├── styles/main.css     # Tema Escuro Premium mobile-first + @container queries
+├── styles/main.css     # Tema claro Editorial Minimal mobile-first + @container queries
 ├── scripts/app.js      # Leitor tolerante de JSON, filtros, busca e cupom em 1 toque
 ├── data/ofertas.json   # Único arquivo editado pela Muse IA
 └── MUSE_IA_PROMPT.md   # Prompt pronto para configurar a Muse IA no WhatsApp
