@@ -769,6 +769,20 @@ li {
   padding: 0.18rem 0.48rem;
 }
 
+.badge--new {
+  order: 1;
+  background: var(--green-soft);
+  border: 1px solid rgba(21, 128, 61, 0.3);
+  color: var(--green-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.2rem 0.55rem;
+}
+
+.offer-card--new {
+  border-color: rgba(21, 128, 61, 0.45);
+}
+
 /* No card o texto de venda fica oculto (aparece no diálogo) */
 .offer-card .sales-pitch {
   display: none;

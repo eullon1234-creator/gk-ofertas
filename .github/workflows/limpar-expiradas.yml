@@ -1,0 +1,53 @@
+name: Limpar ofertas vencidas
+
+on:
+  schedule:
+    # Todo dia às 03:00 no horário de Brasília (06:00 UTC).
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: limpar-expiradas
+  cancel-in-progress: false
+
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Remover ofertas vencidas
+        run: node .github/scripts/ofertas.mjs limpar
+
+      - name: Validar resultado
+        run: node .github/scripts/ofertas.mjs validar
+
+      - name: Commit e push (se mudou algo)
+        run: |
+          if git diff --quiet -- data/ofertas.json; then
+            echo "Nada para commitar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ofertas.json
+          git commit -m "chore: remove ofertas vencidas do catálogo"
+          # Se a Muse IA tiver commitado no meio tempo, refaz por cima da versão nova.
+          for tentativa in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git reset --hard origin/main
+            node .github/scripts/ofertas.mjs limpar
+            if git diff --quiet -- data/ofertas.json; then exit 0; fi
+            git add data/ofertas.json
+            git commit -m "chore: remove ofertas vencidas do catálogo"
+          done
+          echo "Não foi possível enviar após 3 tentativas." && exit 1

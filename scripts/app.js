@@ -18,6 +18,14 @@ const FAVORITES_KEY = 'gk-favoritos'; // lista de ids de ofertas favoritadas
 const SEEN_PRICES_KEY = 'gk-precos-vistos'; // { id: ultimo precoAtual visto }
 const CLICKS_KEY = 'gk-cliques'; // { id: nº de cliques em "Comprar" }
 const LAYOUT_KEY = 'gk-layout-mode'; // 'normal' | 'compacto' ('completo', nome antigo, vira 'normal')
+const LAST_VISIT_KEY = 'gk-ultima-visita'; // timestamp (ms) da última vez que o app foi aberto
+// Guarda, só nesta aba, a "última visita" de referência: assim o selo "Nova"
+// não some ao recarregar a página no meio da mesma sessão.
+const VISIT_BASE_SESSION_KEY = 'gk-visita-base';
+
+// Filtros refletidos na URL (?cat=...&loja=...&q=...&ordem=...).
+const URL_PARAMS = { category: 'cat', store: 'loja', query: 'q', sort: 'ordem' };
+const VALID_SORTS = new Set(['destaque', 'recentes', 'desconto', 'menor-preco']);
 
 const STORE_SLUG_MAP = new Map([
   ['mercado livre', 'mercado-livre'],
@@ -66,6 +74,7 @@ const state = {
   activeView: 'catalog',
   layout: getSavedLayout(),
   visibleCount: PAGE_SIZE,
+  lastVisitMs: 0, // 0 = primeira visita (nenhuma oferta é marcada como "Nova")
   toastTimer: null,
 };
 
@@ -439,10 +448,110 @@ function checkPriceDrops() {
   }
   writeLocalJson(SEEN_PRICES_KEY, seenMap);
 
-  if (isFirstRun || drops.length === 0) return;
+  if (isFirstRun || drops.length === 0) return false;
   const first = drops[0];
   const extra = drops.length > 1 ? ` (+${drops.length - 1} ${drops.length - 1 === 1 ? 'outro' : 'outros'})` : '';
   showToast(`🔥 O preço de ${first.shortTitle} caiu para ${brlFormatter.format(first.price)}!${extra}`);
+  return true;
+}
+
+/* ---------- Novidades desde a última visita ---------- */
+
+// Define a "última visita" de referência e registra a visita atual.
+// Dentro da mesma aba (sessionStorage) a referência não muda, para o selo
+// "Nova" continuar aparecendo se a pessoa recarregar a página.
+function initLastVisit() {
+  let base = null;
+  try {
+    const sessionBase = sessionStorage.getItem(VISIT_BASE_SESSION_KEY);
+    if (sessionBase !== null) base = Number(sessionBase) || 0;
+  } catch {
+    // sessionStorage indisponível: segue só com o localStorage.
+  }
+  if (base === null) {
+    base = Number(readLocalJson(LAST_VISIT_KEY, 0)) || 0;
+    try {
+      sessionStorage.setItem(VISIT_BASE_SESSION_KEY, String(base));
+    } catch {
+      // Sem sessionStorage: a referência vale só até recarregar.
+    }
+  }
+  state.lastVisitMs = base;
+  writeLocalJson(LAST_VISIT_KEY, Date.now());
+}
+
+function isNewOffer(offer) {
+  return state.lastVisitMs > 0 && offer.criadoEmMs > state.lastVisitMs;
+}
+
+function countNewOffers() {
+  return getActiveOffers().filter(isNewOffer).length;
+}
+
+/* ---------- Filtros na URL (link compartilhável + botão voltar) ---------- */
+
+function getValidCategories() {
+  return new Set(
+    [...els.categoryRail.querySelectorAll('.filter-chip')].map((btn) => btn.dataset.category)
+  );
+}
+
+// Lê ?cat=, ?loja=, ?q= e ?ordem= e aplica no estado. A loja é conferida
+// depois, em populateStoreSelect, quando a lista de lojas já é conhecida.
+function applyStateFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get(URL_PARAMS.category);
+  state.category = cat && getValidCategories().has(cat) ? cat : 'Todas';
+  state.store = params.get(URL_PARAMS.store) || 'Todas';
+  state.query = params.get(URL_PARAMS.query) || '';
+  const sort = params.get(URL_PARAMS.sort);
+  state.sort = sort && VALID_SORTS.has(sort) ? sort : 'destaque';
+  state.visibleCount = PAGE_SIZE;
+
+  if (els.searchInput) els.searchInput.value = state.query;
+  if (els.sortOrder) els.sortOrder.value = state.sort;
+  if (els.storeFilter && [...els.storeFilter.options].some((opt) => opt.value === state.store)) {
+    els.storeFilter.value = state.store;
+  }
+  syncCategoryButtons();
+  setNavActive(state.category === 'Favoritos' ? 'navFavBtn' : 'navHomeBtn');
+}
+
+function buildUrlFromState() {
+  const url = new URL(window.location.href);
+  const values = {
+    category: state.category !== 'Todas' ? state.category : '',
+    store: state.store !== 'Todas' ? state.store : '',
+    query: state.query.trim(),
+    sort: state.sort !== 'destaque' ? state.sort : '',
+  };
+  for (const [key, param] of Object.entries(URL_PARAMS)) {
+    if (values[key]) url.searchParams.set(param, values[key]);
+    else url.searchParams.delete(param);
+  }
+  return url;
+}
+
+// Mantém a URL igual aos filtros. Mudança de categoria/loja/ordem cria uma
+// entrada no histórico (o botão voltar desfaz o filtro); digitar na busca só
+// substitui a entrada atual, para não encher o histórico a cada letra.
+let hasSyncedUrl = false;
+
+function syncUrlWithState() {
+  const next = buildUrlFromState();
+  const isFirstSync = !hasSyncedUrl;
+  hasSyncedUrl = true;
+  if (next.href === window.location.href) return;
+  const current = new URLSearchParams(window.location.search);
+  const onlyQueryChanged = ['category', 'store', 'sort'].every(
+    (key) => (current.get(URL_PARAMS[key]) || '') === (next.searchParams.get(URL_PARAMS[key]) || '')
+  );
+  try {
+    if (isFirstSync || onlyQueryChanged) history.replaceState(null, '', next);
+    else history.pushState(null, '', next);
+  } catch {
+    // Alguns navegadores limitam chamadas ao history: ignora.
+  }
 }
 
 /* ---------- Compartilhar o app ---------- */
@@ -660,6 +769,11 @@ function buildOfferCard(offer, index) {
   const badgesRow = document.createElement('div');
   badgesRow.className = 'card-badges';
   badgesRow.append(createBadge(offer.loja, 'badge--store', getStoreSlug(offer.loja)));
+
+  if (isNewOffer(offer)) {
+    article.classList.add('offer-card--new');
+    badgesRow.append(createBadge('🆕 Nova', 'badge--new'));
+  }
 
   if (offer.selo) {
     badgesRow.append(createBadge(offer.selo, 'badge--fire'));
@@ -947,6 +1061,7 @@ function renderOffers() {
   const label = offers.length === 1 ? '1 oferta ativa' : `${offers.length} ofertas ativas`;
   els.totalFoundBadge.textContent = label;
   renderActiveFilterBar();
+  syncUrlWithState();
 }
 
 function clearActiveFilters({ resetSort = false } = {}) {
@@ -1568,10 +1683,22 @@ function bindEvents() {
       { passive: true }
     );
   }
+
+  // Botão voltar/avançar do navegador: reaplica os filtros guardados na URL.
+  window.addEventListener('popstate', () => {
+    if (els.dialog?.open) els.dialog.close();
+    applyStateFromUrl();
+    if (state.allOffers.length === 0) return;
+    populateStoreSelect(getActiveOffers());
+    if (state.activeView !== 'catalog') setActiveView('catalog');
+    renderOffers();
+  });
 }
 
 async function init() {
   applyLayout(state.layout, false);
+  initLastVisit();
+  applyStateFromUrl();
   bindEvents();
 
   try {
@@ -1595,9 +1722,19 @@ async function init() {
     els.liveCountLabel.textContent = `${activeOffers.length} ofertas`;
 
     populateStoreSelect(activeOffers);
-    checkPriceDrops();
+    const showedPriceDrop = checkPriceDrops();
     renderOffers();
     renderCategoriesView();
+
+    // Aviso de novidades: se já apareceu o alerta de queda de preço, espera ele sumir.
+    const newCount = countNewOffers();
+    if (newCount > 0) {
+      const message =
+        newCount === 1
+          ? '🆕 1 oferta nova desde sua última visita — procure o selo "Nova"!'
+          : `🆕 ${newCount} ofertas novas desde sua última visita — procure o selo "Nova"!`;
+      setTimeout(() => showToast(message), showedPriceDrop ? 3200 : 600);
+    }
     setInterval(updateCountdowns, 1000);
   } catch (error) {
     console.error('Erro ao carregar ofertas:', error);

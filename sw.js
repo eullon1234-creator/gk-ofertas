@@ -11,12 +11,12 @@ try {
   // Se estiver offline no registro inicial, o PWA continua funcionando.
 }
 
-const CACHE_NAME = 'gk-ofertas-v15';
+const CACHE_NAME = 'gk-ofertas-v16';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './styles/main.css?v=20261208-3',
-  './scripts/app.js?v=20261209-1',
+  './styles/main.css?v=20261209-2',
+  './scripts/app.js?v=20261209-2',
   './manifest.webmanifest',
   './favicon.svg',
   './icons/icon-192.png',

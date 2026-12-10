@@ -1,0 +1,26 @@
+name: Validar catálogo de ofertas
+
+on:
+  push:
+    paths:
+      - 'data/ofertas.json'
+      - '.github/scripts/ofertas.mjs'
+      - '.github/workflows/validar-ofertas.yml'
+  pull_request:
+    paths:
+      - 'data/ofertas.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validar data/ofertas.json
+        run: node .github/scripts/ofertas.mjs validar
